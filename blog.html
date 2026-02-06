@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO METADATA -->
+    <title>Culinary Journal | Four Seasons Catering Blog</title>
+    <meta name="description" content="Explore expert catering insights, 2026 wedding food trends, corporate event tips, and seasonal recipes from Liverpool's premier catering team.">
+    <meta name="keywords" content="Catering Blog Liverpool, Wedding Catering Ideas, Corporate Lunch Menus, Event Planning UK, Food Trends 2026, Fine Dining Recipes">
+    <meta name="author" content="Four Seasons Catering">
+    <link rel="canonical" href="https://fscco.uk/blog.html">
+
+    <!-- OPEN GRAPH / SOCIAL MEDIA -->
+    <meta property="og:title" content="Culinary Journal | Four Seasons Catering">
+    <meta property="og:description" content="Discover the latest in luxury catering, wedding trends, and culinary excellence.">
+    <meta property="og:image" content="images/logo.png">
+    <meta property="og:url" content="https://fscco.uk/blog.html">
+    <meta property="og:type" content="website">
+
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Culinary Journal | Four Seasons Catering">
+    <meta name="twitter:description" content="Expert insights on food, events, and hospitality.">
+    <meta name="twitter:image" content="images/logo.png">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ANIMATION CSS LIBRARY (AOS) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- SCHEMA.ORG JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://fscco.uk/blog.html"
+      },
+      "headline": "Four Seasons Catering Culinary Journal",
+      "description": "A collection of articles on catering trends, wedding planning, and fine dining.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Four Seasons Catering",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "images/logo.png"
+        }
+      }
+    }
+    </script>
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-dark: #0a0412;
+            --primary-purple: #2a083b;
+            --solid-card-bg: #15051f;
+            --accent-gold: #d4af37; 
+            --accent-gold-hover: #f9e38d;
+            --text-white: #ffffff;
+            --text-gray: #e0e0e0;
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-white);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- BACKGROUND --- */
+        .bg-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -10; 
+            background: url('images/bg.png') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        .bg-noise {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.05;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuNjUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbm9pc2UpIiBvcGFjaXR5PSIxIi8+PC9zdmc+');
+            pointer-events: none; z-index: -9;
+        }
+        .gradient-orb {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3;
+            animation: floatOrb 30s infinite alternate ease-in-out;
+            z-index: -8;
+        }
+        .orb-1 { width: 600px; height: 600px; background: #3e0c52; top: 10%; left: -10%; }
+        .orb-2 { width: 500px; height: 500px; background: #5c410b; bottom: 10%; right: -10%; }
+        @keyframes floatOrb { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(20px, 30px, 0); } }
+
+        /* --- CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 10005; pointer-events: none; display: block;
+        }
+        .cursor-dot { width: 6px; height: 6px; background-color: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold); }
+        .cursor-outline { width: 30px; height: 30px; border: 1px solid rgba(212, 175, 55, 0.5); transition: 0.2s; }
+        @media (max-width: 900px) { .cursor-dot, .cursor-outline { display: none; } * { cursor: auto; } }
+
+        /* --- TRANSITION OVERLAY --- */
+        .transition-circle {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--accent-gold); z-index: 10010;
+            pointer-events: none; clip-path: circle(0% at 50% 50%);
+        }
+
+        /* --- NAV --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: rgba(10, 4, 18, 0.98); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+        }
+        .nav-logo img { height: 70px; width: auto; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px;
+            font-weight: 600; transition: 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px;
+            background: var(--accent-gold); transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .btn-book-nav {
+            background: var(--accent-gold); border: 1px solid var(--accent-gold); 
+            padding: 8px 25px; border-radius: 50px;
+            color: #000; font-weight: 700; transition: 0.3s; font-size: 0.8rem;
+        }
+        .btn-book-nav:hover { background: #fff; color: #000; box-shadow: 0 0 15px var(--accent-gold); transform: scale(1.05); }
+
+        .hamburger { display: none; cursor: pointer; z-index: 1001; }
+        .hamburger div { width: 25px; height: 2px; background: var(--accent-gold); margin: 5px 0; transition: 0.4s; }
+
+        /* --- MOBILE NAV OVERLAY --- */
+        .mobile-nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #0a0412; z-index: 999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transform: translateY(-100%); transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .mobile-nav.active { transform: translateY(0); }
+        .mobile-nav a { font-size: 2rem; margin: 20px 0; font-family: var(--font-serif); color: var(--accent-gold); transition: 0.3s; }
+
+        /* --- FLOATING CTA BUTTON STYLES --- */
+        .fab-wrapper {
+            position: fixed; bottom: 30px; right: 30px; z-index: 10006;
+            display: flex; flex-direction: column-reverse; align-items: center; gap: 15px;
+            pointer-events: auto;
+        }
+        .fab-main {
+            width: 70px; height: 70px; border-radius: 50%;
+            background: var(--accent-gold); color: #000;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.8rem; cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2; position: relative;
+        }
+        .fab-main::before {
+            content: ''; position: absolute; width: 100%; height: 100%;
+            border-radius: 50%; border: 1px solid rgba(212,175,55,0.6);
+            animation: pulseFab 2s infinite; z-index: -1;
+        }
+        @keyframes pulseFab { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.6); opacity: 0; } }
+
+        .fab-child {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #fff; color: #000;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.3rem; text-decoration: none; opacity: 0;
+            transform: translateY(20px); transition: 0.3s; pointer-events: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .fab-wrapper.active .fab-child { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .fab-wrapper.active .fab-main i { transform: rotate(360deg); }
+        
+        .whatsapp { background: #25D366; transition-delay: 0.1s; }
+        .phone { background: #000; border: 1px solid var(--accent-gold); color: var(--accent-gold); transition-delay: 0.05s; }
+
+        /* --- BLOG HEADER --- */
+        .blog-header {
+            padding: 180px 5% 50px 5%; text-align: center;
+            background: linear-gradient(to bottom, transparent, var(--primary-dark));
+        }
+        .blog-title { font-family: var(--font-serif); font-size: 3rem; color: var(--accent-gold); margin-bottom: 10px; }
+        .blog-sub { color: #ccc; max-width: 600px; margin: 0 auto 30px auto; }
+        
+        .add-post-trigger {
+            background: var(--accent-gold); color: #000; padding: 12px 30px;
+            border-radius: 50px; font-weight: 700; border: none; cursor: pointer;
+            transition: 0.3s; margin-bottom: 40px; display: inline-block;
+        }
+        .add-post-trigger:hover { transform: translateY(-3px); box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); background: #fff; }
+
+        /* --- BLOG GRID --- */
+        .blog-container { padding: 0 5% 80px 5%; max-width: 1400px; margin: 0 auto; }
+        .blog-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- BLOG CARD --- */
+        .blog-card {
+            background: var(--solid-card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px; overflow: hidden; transition: 0.4s;
+            display: flex; flex-direction: column; height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .blog-card:hover { transform: translateY(-10px); border-color: var(--accent-gold); box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
+        
+        .blog-img-box { position: relative; height: 240px; overflow: hidden; }
+        .blog-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .blog-card:hover .blog-img-box img { transform: scale(1.1); }
+        
+        .blog-category {
+            position: absolute; top: 15px; left: 15px;
+            background: var(--accent-gold); color: #000;
+            padding: 4px 10px; font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; border-radius: 4px;
+        }
+
+        .blog-content { padding: 25px; flex: 1; display: flex; flex-direction: column; }
+        .blog-date { color: #888; font-size: 0.8rem; margin-bottom: 10px; display: block; }
+        .blog-card h2 { 
+            font-family: var(--font-serif); font-size: 1.3rem; 
+            margin-bottom: 10px; line-height: 1.4; color: #fff; transition: 0.3s;
+        }
+        .blog-card:hover h2 { color: var(--accent-gold); }
+        .blog-excerpt { color: #bbb; font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex: 1; }
+        
+        .read-more { 
+            color: var(--accent-gold); font-weight: 600; font-size: 0.85rem; 
+            text-transform: uppercase; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+        }
+        .read-more:hover { gap: 10px; }
+
+        /* --- FULL BLOG READER OVERLAY --- */
+        #blog-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary-dark);
+            z-index: 10005; display: none; overflow-y: auto;
+            padding: 80px 5% 40px 5%;
+        }
+        .blog-reader-container {
+            max-width: 900px; margin: 0 auto;
+            background: #14081f; 
+            border: 1px solid var(--accent-gold);
+            padding: 40px; position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+        .close-blog {
+            position: fixed; top: 30px; left: 30px;
+            background: rgba(0,0,0,0.8); color: var(--accent-gold);
+            border: 1px solid var(--accent-gold); padding: 10px 20px;
+            border-radius: 50px; cursor: pointer; text-transform: uppercase; z-index: 10006;
+        }
+        .reader-img { width: 100%; height: 400px; object-fit: cover; margin-bottom: 30px; border-radius: 8px; }
+        .reader-title { font-family: var(--font-serif); font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 15px; }
+        .reader-meta { color: #888; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
+        .reader-body p { color: #ccc; line-height: 1.8; font-size: 1.05rem; margin-bottom: 20px; }
+        .reader-body h3 { color: #fff; font-family: var(--font-serif); font-size: 1.5rem; margin: 30px 0 15px 0; }
+
+        /* --- MODAL (Admin) --- */
+        .admin-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 100000; justify-content: center; align-items: center;
+        }
+        .admin-modal.active { display: flex; }
+        .admin-form {
+            background: #1a0524; border: 1px solid var(--accent-gold);
+            padding: 40px; border-radius: 15px; width: 90%; max-width: 500px; position: relative;
+        }
+        .close-modal { position: absolute; top: 15px; right: 20px; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #ccc; margin-bottom: 5px; font-size: 0.9rem; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 10px; background: #2a083b;
+            border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 5px;
+        }
+        .submit-btn { width: 100%; background: var(--accent-gold); color: #000; font-weight: 700; padding: 12px; border: none; cursor: pointer; margin-top: 10px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a, #000); 
+            padding: 0; border-top: 3px solid var(--accent-gold);
+            position: relative; z-index: 2; margin-top: 50px;
+        }
+        .footer-container { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+        .footer-details {
+            padding: 40px 8%;
+            background: radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.1), transparent);
+            text-align: left;
+        }
+        .footer-logo { width: 120px; margin-bottom: 20px; }
+        .footer-desc { color: #ccc; margin-bottom: 20px; line-height: 1.5; font-size: 0.85rem; }
+        .footer-contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; color: #fff; transition: 0.3s; font-size: 0.9rem; }
+        .footer-contact-item:hover { color: var(--accent-gold); transform: translateX(5px); }
+        .footer-contact-item i { color: var(--accent-gold); }
+        .footer-map { width: 100%; height: 100%; min-height: 350px; }
+        .footer-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(90%); transition: 0.5s; }
+        .footer-map iframe:hover { filter: grayscale(0%); }
+        .copyright-strip {
+            background: var(--accent-gold); color: #000; text-align: center;
+            padding: 10px; font-weight: 600; width: 100%;
+            grid-column: span 2; font-size: 0.8rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .blog-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .footer-container { grid-template-columns: 1fr; }
+            .footer-map { height: 300px; }
+            .copyright-strip { grid-column: span 1; }
+            .blog-reader-container { padding: 20px; }
+            .reader-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="bg-wrapper">
+        <div class="bg-noise"></div>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- CURSOR -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- TRANSITION OVERLAY -->
+    <div class="transition-circle"></div>
+
+    <!-- ADMIN MODAL (For Adding Blogs) -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-form">
+            <span class="close-modal" onclick="toggleModal()">&times;</span>
+            <h3 class="form-title">Create New Post</h3>
+            <form id="blogForm">
+                <div class="form-group">
+                    <label>Blog Title</label>
+                    <input type="text" id="postTitle" required placeholder="e.g. Summer Wedding Trends">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="postCategory">
+                        <option value="Weddings">Weddings</option>
+                        <option value="Corporate">Corporate</option>
+                        <option value="Food & Drink">Food & Drink</option>
+                        <option value="Events">Events</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Image URL (Food Related)</label>
+                    <input type="url" id="postImage" required placeholder="https://images.unsplash.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Short Excerpt</label>
+                    <textarea id="postExcerpt" rows="3" required placeholder="Brief summary for SEO..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Publish Post</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FULL BLOG READER OVERLAY -->
+    <div id="blog-overlay">
+        <button class="close-blog" onclick="closeBlog()"><i class="fas fa-arrow-left"></i> Back to Journal</button>
+        <div class="blog-reader-container">
+            <img src="" alt="" class="reader-img" id="readerImg">
+            <span class="blog-category" id="readerCat" style="position:relative; top:0; left:0; margin-bottom:15px; display:inline-block;"></span>
+            <h1 class="reader-title" id="readerTitle"></h1>
+            <div class="reader-meta" id="readerMeta"></div>
+            <div class="reader-body" id="readerBody">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE NAV (UPDATED) -->
+    <div class="mobile-nav">
+        <!-- Index Anchors -->
+        <a href="index.html" class="transition-trigger">Home</a>
+        <a href="index.html#about" class="transition-trigger">Why Us</a>
+        <a href="index.html#services" class="transition-trigger">Services</a>
+        
+        <!-- Page Links -->
+        <a href="menus.html" class="transition-trigger">Our Menus</a>
+        <a href="team.html" class="transition-trigger">Our Team</a>
+        <a href="blog.html" style="color:var(--accent-gold);" onclick="toggleMenu()">Blog</a>
+        
+        <!-- Gallery & Contact -->
+        <a href="index.html#gallery" class="transition-trigger">Gallery</a>
+        <a href="index.html#contact" class="transition-trigger">Contact</a>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">
+            <a href="index.html"><img src="images/logo.png" alt="FS Events"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="transition-trigger">Home</a></li>
+            <li><a href="index.html#about" class="transition-trigger">Why Us</a></li>
+            <li><a href="menus.html" class="transition-trigger">Menus</a></li>
+            <li><a href="team.html" class="transition-trigger">Team</a></li>
+            <li><a href="blog.html" style="color:var(--accent-gold);">Blog</a></li>
+            <li><a href="index.html#contact" class="btn-book-nav transition-trigger">Plan Event</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <div class="line1"></div><div class="line2"></div><div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- FLOATING CTA BUTTON (APPLIED FROM YOUR CODE WITH MESSAGE ICON) -->
+    <div class="fab-wrapper" id="fabCTA">
+        <a href="https://wa.me/447506232976" class="fab-child whatsapp"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:01512301600" class="fab-child phone"><i class="fas fa-phone-alt"></i></a>
+        <div class="fab-main" onclick="toggleFab()">
+            <!-- Message sign -->
+            <i class="fas fa-comment-dots"></i>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="blog-header">
+        <h1 class="blog-title" data-aos="fade-down">The Culinary Journal</h1>
+        <p class="blog-sub" data-aos="fade-up">News, inspiration, and delicious insights from the Four Seasons Catering kitchen.</p>
+        <button class="add-post-trigger" onclick="toggleModal()" data-aos="zoom-in"><i class="fas fa-pen-nib"></i> Writer's Portal</button>
+    </header>
+
+    <!-- BLOG GRID -->
+    <section class="blog-container">
+        <div class="blog-grid" id="blogGrid">
+            <!-- 30 BLOG POSTS GENERATED HERE -->
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-details">
+                <img src="images/logo.png" alt="FS Events" class="footer-logo">
+                <p class="footer-desc">Exceptional catering for weddings, corporate events, and private parties across Liverpool and the North West.</p>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> 0151 230 1600</div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> info@fscco.uk</div>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> 16 Wheathill Industrial Estate, L27 0YA</div>
+            </div>
+            <div class="footer-map">
+                <iframe src="https://maps.google.com/maps?q=Four+Seasons+Catering+Ltd,+16+Wheathill+Industrial+Estate,+Liverpool+L27+0YA&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="copyright-strip">&copy; 2026 Four Seasons Catering Ltd. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- LIBRARIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script>
+        // --- 1. INITIALIZE ANIMATIONS ---
+        AOS.init({ duration: 800, offset: 50, once: true });
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // --- 2. BLOG DATA (30 Items with Fixed Images) ---
+        const blogData = [
+            { cat: "Weddings", title: "Wedding Food Trends for 2026", img: "https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,f_auto,q_60,w_750/v1/classpop/66e30e9d229ee", desc: "From grazing tables to late-night sliders, see what's trending." },
+            { cat: "Corporate", title: "The Power of a Business Lunch", img: "https://www.bentleykitchen.com/wp-content/uploads/2025/02/Business-Lunch-2500x1667.jpg", desc: "How high-quality catering can seal the deal and boost team morale." },
+            { cat: "Food", title: "Why Seasonal Tastes Better", img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/1d/32/6c/seasonal-taste.jpg?w=900&h=500&s=1", desc: "Prioritizing local Liverpool farms for maximum flavor." },
+            { cat: "Events", title: "Planning the Perfect Garden Party", img: "https://cdn.mos.cms.futurecdn.net/bjfLHEdWfLWX8gwzzKiorK.jpg", desc: "BBQ menu ideas and marquee setups for summer." },
+            { cat: "Weddings", title: "Canapés vs. Sit-Down Starters", img: "https://eggs.ca/wp-content/uploads/2014/12/Egg-and-Bacon-Canapes-1664x832-1.jpg", desc: "Pros and cons of different service styles for your big day." },
+            { cat: "Food", title: "The Art of the Hog Roast", img: "https://hogroaststratforduponavon.co.uk/wp-content/uploads/2024/09/Hog-Roast-2-scaled.jpg", desc: "Slow-roasted pork, crackling perfection, and homemade apple sauce." },
+            { cat: "Dietary", title: "Inclusive Catering: Vegan & GF", img: "https://plantbasedwithamy.com/wp-content/uploads/2022/04/going-vegan-but-not-sure-where-to-start-are-you-starting-a-vegan-diet-and-wondering-what-foods-vegans-can-or-can-t-eat-here-is-your-easy-and-useful-guide-to-help-you-learn-the-typical-vegan-diet-it-s-a-beginner-friendly-guide-to-plant-based-eating.jpg", desc: "Delicious plant-based and allergen-safe options." },
+            { cat: "Events", title: "Top Liverpool Event Venues", img: "https://www.table-art.co.uk/wp-content/uploads/2024/12/pixel-tubes-large-scale-events.jpg", desc: "Our recommendations for spaces that work perfectly with external catering." },
+            { cat: "Corporate", title: "Christmas Party Planning", img: "https://www.paperlesspost.com/blog/wp-content/uploads/01_Blog_HolidayPartyThemes_RetroChristmasDinnerTable.png", desc: "Festive menus we are preparing for December." },
+            { cat: "Food", title: "Wine Pairing Guide", img: "http://www.thewinecellargroup.com/cdn/shop/articles/shutterstock_1065496565-1000x600-1_84d21c65-7a25-4f9b-8232-04950fe63336.jpg?v=1744840496", desc: "Matching reds, whites, and bubbles with signature dishes." },
+            { cat: "Weddings", title: "Plating Styles: Rustic vs Modern", img: "https://static.cordonbleu.edu/Files/MediaFile/91630.jpg", desc: "How presentation complements your overall wedding theme." },
+            { cat: "Events", title: "Catering Large Conferences", img: "https://www.cvent.com/sites/default/files/image/2024-04/53084990058_1cd0c54c8e_c.jpg", desc: "Logistics for feeding 500+ delegates efficiently." },
+            { cat: "Food", title: "Spotlight on Saffron Paella", img: "https://nyc3.digitaloceanspaces.com/ibericoclub/prod-iberico/Saffron-Post.jpg", desc: "Bringing the taste of Spain to the North West." },
+            { cat: "Corporate", title: "Healthy Office Lunch Ideas", img: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80", desc: "Brain-fuelling buffet options for productivity." },
+            { cat: "Weddings", title: "Late Night Snack Ideas", img: "https://img.bestrecipes.com.au/mRlTM175/br/2019/10/submarines-954582-1.jpg", desc: "From bacon butties to gourmet cheese toasties." },
+            { cat: "Food", title: "Dessert Stations Trend", img: "https://www.hersheyland.com/content/dam/hersheyland/en-us/blogs/blog-images/dessert-tables-stations-hero.jpg", desc: "Donut walls and chocolate fountains." },
+            { cat: "Events", title: "Sustainability in Catering", img: "https://images.weddified.com/images/40.7591357573504625shadi%20tayari%20(86).jpg", desc: "Minimizing food waste and biodegradable packaging." },
+            { cat: "Weddings", title: "Traditional Afternoon Tea", img: "https://image-tc.galaxy.tf/wijpeg-ehijclwyqa3vkb3jeiotaqckg/afternoon-tea-vs-high-tea_standard.jpg?crop=307%2C0%2C1307%2C980", desc: "Why vintage china remains a timeless choice." },
+            { cat: "Corporate", title: "Networking Breakfasts", img: "https://images.contentstack.io/v3/assets/bltcedd8dbd5891265b/bltff83a08b0ab08cb4/664cbe0dece86b22ce53e9bc/breakfast-meat-spread.jpg", desc: "Pastries, fruit platters, and premium coffee." },
+            { cat: "Food", title: "Secrets of a Perfect Steak", img: "http://www.petergbouchier.com.au/cdn/shop/articles/Steak_and_rocket_on_plate.jpg?v=1724724050", desc: "Cooking hundreds of steaks to perfection." },
+            { cat: "Events", title: "Marquee Event Logistics", img: "https://res.cloudinary.com/opt/q_auto,f_auto,c_fill,w_564,h_376/partyhiregroup/posts/c12e6.jpg", desc: "Kitchen requirements for temporary structures." },
+            { cat: "Weddings", title: "Winter Wedding Menus", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbDYM7G_CjpIVI0dDL30Pl0iOuGiWh759Ptw&s", desc: "Hearty soups and rich roasts." },
+            { cat: "Food", title: "The Perfect Cheese Board", img: "https://feelgoodfoodie.net/wp-content/uploads/2025/11/Fruit-and-Cheese-Platter-09.jpg", desc: "Selecting cheeses with local chutneys." },
+            { cat: "Corporate", title: "Launch Party Catering", img: "https://loveincorporated.blob.core.windows.net/contentimages/gallery/e411ea48-3fb9-4340-9bd2-bb0a4edce20c-Untitled%20design%20(4).jpg", desc: "Instagrammable food moments." },
+            { cat: "Events", title: "Charity Ball Fundraising", img: "https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&fit=crop&w=600&q=80", desc: "Budgeting catering to maximize donations." },
+            { cat: "Weddings", title: "Kids Menus at Weddings", img: "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80", desc: "Keeping little ones happy with tasty food." },
+            { cat: "Food", title: "Fresh Coast Seafood", img: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80", desc: "Using local catch for freshest fish dishes." },
+            { cat: "Events", title: "Emergency Event Planning", img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80", desc: "How 24-hour availability saves the day." },
+            { cat: "Corporate", title: "Team Cooking Classes", img: "https://images.unsplash.com/photo-1556910103-1c02745a30bf?auto=format&fit=crop&w=600&q=80", desc: "Culinary workshops for corporate culture." },
+            { cat: "Weddings", title: "Signature Cocktails", img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80", desc: "Bespoke drinks reflecting the couple." }
+        ];
+
+        // --- 3. RENDER POSTS ---
+        const blogGrid = document.getElementById('blogGrid');
+        blogData.forEach((post, index) => {
+            const article = document.createElement('article');
+            article.className = 'blog-card';
+            article.setAttribute('data-aos', 'fade-up');
+            article.setAttribute('data-aos-delay', (index % 3) * 100); 
+            
+            article.innerHTML = `
+                <div class="blog-img-box">
+                    <img src="${post.img}" alt="${post.title} - Four Seasons Catering">
+                    <span class="blog-category">${post.cat}</span>
+                </div>
+                <div class="blog-content">
+                    <time class="blog-date">Feb ${Math.floor(Math.random() * 28) + 1}, 2026</time>
+                    <h2>${post.title}</h2>
+                    <p class="blog-excerpt">${post.desc}</p>
+                    <div class="read-more" onclick="openBlog(${index})">Read Article <i class="fas fa-arrow-right"></i></div>
+                </div>
+            `;
+            blogGrid.appendChild(article);
+        });
+
+        // --- 4. BLOG OPEN/CLOSE LOGIC (CIRCLE REVEAL) ---
+        function openBlog(index) {
+            const post = blogData[index];
+            const circle = document.querySelector('.transition-circle');
+            const overlay = document.getElementById('blog-overlay');
+            const grid = document.querySelector('.blog-container');
+
+            // Populate Overlay
+            document.getElementById('readerImg').src = post.img;
+            document.getElementById('readerCat').innerText = post.cat;
+            document.getElementById('readerTitle').innerText = post.title;
+            document.getElementById('readerMeta').innerText = `By Chef Marco • Feb 2026 • 5 min read`;
+            
+            // Generate Dummy Text
+            const dummyText = `
+                <h3>The Importance of ${post.title}</h3>
+                <p>At Four Seasons Catering, we believe that ${post.title.toLowerCase()} is fundamental to a successful event. Whether you are planning a lavish wedding in Cheshire or a corporate gala in Liverpool, the food is what brings people together.</p>
+                <p>Our team has observed a significant shift this year. Clients are moving away from traditional formats and embracing more personalized experiences. This aligns perfectly with our philosophy of using fresh, local ingredients sourced from the North West.</p>
+                <h3>Expert Tips for Your Event</h3>
+                <p>1. <strong>Plan Early:</strong> The best dates fill up fast. <br>2. <strong>Taste Everything:</strong> Never skip the tasting session. <br>3. <strong>Trust Your Chef:</strong> We know what works for large crowds.</p>
+                <p>If you're interested in incorporating these ideas into your next event, contact our team today. We would love to bring your vision to life with our culinary expertise.</p>
+            `;
+            document.getElementById('readerBody').innerHTML = dummyText;
+
+            // Transition
+            document.body.style.overflow = "hidden";
+            gsap.to(circle, {
+                clipPath: "circle(150% at 50% 50%)",
+                duration: 0.8,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    grid.style.display = 'none';
+                    overlay.style.display = 'block';
+                    overlay.scrollTop = 0;
+                    gsap.to(circle, { clipPath: "circle(0% at 50% 50%)", duration: 0.8 });
+                }
+            });
+        }
+
+        function closeBlog() {
+            const circle = document.querySelector('.transition-circle');
+            const overlay = document.getElementById('blog-overlay');
+            const grid = document.querySelector('.blog-container');
+
+            document.body.style.overflow = "auto";
+            gsap.to(circle, {
+                clipPath: "circle(150% at 50% 50%)",
+                duration: 0.8,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    overlay.style.display = 'none';
+                    grid.style.display = 'grid'; // Ensure grid layout is restored
+                    gsap.to(circle, { clipPath: "circle(0% at 50% 50%)", duration: 0.8 });
+                }
+            });
+        }
+
+        // --- 5. MOBILE NAV ---
+        function toggleMenu() {
+            const nav = document.querySelector('.mobile-nav');
+            const hamburger = document.querySelector('.hamburger');
+            nav.classList.toggle('active');
+            
+            const lines = hamburger.children;
+            if(nav.classList.contains('active')) {
+                gsap.to(lines[0], { rotate: 45, y: 8 });
+                gsap.to(lines[1], { opacity: 0 });
+                gsap.to(lines[2], { rotate: -45, y: -8 });
+            } else {
+                gsap.to(lines, { rotate: 0, y: 0, opacity: 1 });
+            }
+        }
+
+        // --- 6. FLOATING ACTION BUTTON LOGIC ---
+        function toggleFab() {
+            document.getElementById('fabCTA').classList.toggle('active');
+        }
+
+        // --- 7. WRITER MODAL ---
+        function toggleModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.toggle('active');
+        }
+
+        document.getElementById('blogForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("This feature is a demo for the admin panel layout.");
+            toggleModal();
+        });
+
+        // --- 8. CURSOR ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        document.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+            cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+        });
+
+        // --- 9. PAGE TRANSITION (ADDED FOR NAV LINKS) ---
+        const transitionLinks = document.querySelectorAll('.transition-trigger');
+        if (transitionLinks.length > 0) {
+            transitionLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const target = this.getAttribute('href');
+                    if(target && !target.startsWith('#') && !target.startsWith('http')) {
+                        e.preventDefault(); 
+                        const overlay = document.querySelector('.transition-circle');
+                        gsap.to(overlay, {
+                            clipPath: "circle(150% at 50% 50%)", 
+                            duration: 1.2,
+                            ease: "power2.inOut",
+                            onComplete: () => {
+                                window.location.href = target;
+                            }
+                        });
+                    }
+                });
+            });
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menus | Four Seasons Catering</title>
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ANIMATION CSS LIBRARY (AOS) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-dark: #0a0412;
+            --primary-purple: #2a083b;
+            --accent-gold: #d4af37; 
+            --accent-gold-dark: #8a6e1c;
+            --text-white: #ffffff;
+            --text-gray: #e0e0e0;
+            --section-bg: rgba(10, 4, 18, 0.95); 
+            --glass-border: rgba(212, 175, 55, 0.15);
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        /* LENIS SCROLL CSS */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-white);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+        
+        body.no-scroll { overflow: hidden; height: 100vh; }
+        
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- GLOBAL BACKGROUND --- */
+        .bg-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -10; 
+            background: url('images/bg.png') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        
+        .bg-noise {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.05;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuNjUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbm9pc2UpIiBvcGFjaXR5PSIxIi8+PC9zdmc+');
+            pointer-events: none;
+            z-index: -9;
+        }
+
+        .gradient-orb {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3;
+            animation: floatOrb 30s infinite alternate ease-in-out;
+            z-index: -8;
+        }
+        .orb-1 { width: 600px; height: 600px; background: #3e0c52; top: 10%; left: -10%; }
+        .orb-2 { width: 500px; height: 500px; background: #5c410b; bottom: 10%; right: -10%; }
+        @keyframes floatOrb { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(20px, 30px, 0); } }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 10005; pointer-events: none;
+            display: block;
+        }
+        @media (max-width: 900px) {
+            .cursor-dot, .cursor-outline { display: none; }
+            * { cursor: auto; }
+        }
+
+        .cursor-dot { width: 6px; height: 6px; background-color: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold); }
+        .cursor-outline {
+            width: 30px; height: 30px; border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* --- PRELOADER --- */
+        .preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            z-index: 10002; display: flex; justify-content: center; align-items: center;
+            flex-direction: column;
+        }
+        .logo-circle-container {
+            position: relative; width: 250px; height: 250px; 
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+        }
+        .preloader-logo { width: 180px; height: auto; object-fit: contain; z-index: 2; }
+        .spinner-ring {
+            position: absolute; width: 100%; height: 100%; border-radius: 50%;
+            border: 2px solid transparent; border-top-color: var(--accent-gold); border-left-color: rgba(212, 175, 55, 0.3);
+            animation: spin 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loading-text {
+            margin-top: 30px; letter-spacing: 6px; color: var(--accent-gold); 
+            text-transform: uppercase; font-size: 0.9rem; font-family: var(--font-serif);
+            animation: fadeText 2s infinite alternate; text-align: center;
+        }
+        @keyframes fadeText { 0% { opacity: 0.3; letter-spacing: 6px; } 100% { opacity: 1; letter-spacing: 8px; } }
+
+        /* --- PAGE TRANSITION OVERLAY --- */
+        .transition-circle {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--accent-gold); z-index: 10010;
+            pointer-events: none; clip-path: circle(0% at 50% 50%);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: 0.4s;
+        }
+        nav.scrolled {
+            background: rgba(10, 4, 18, 0.98); backdrop-filter: blur(10px);
+            padding: 15px 5%; border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+        }
+        .nav-logo img { height: 70px; width: auto; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px;
+            font-weight: 600; transition: 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px;
+            background: var(--accent-gold); transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        
+        /* Btn-Main (Hero Buttons) */
+        .btn-main {
+            padding: 14px 40px; border-radius: 50px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; transition: 0.3s; position: relative; overflow: hidden; 
+            border: none; font-size: 0.95rem; display: inline-block; cursor: pointer;
+        }
+        .btn-gold { 
+            background: var(--accent-gold); color: #000; 
+            animation: pulse-btn 2s infinite; 
+        }
+        .btn-gold:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6); }
+
+        /* Nav specific button */
+        .btn-book-nav {
+            background: var(--accent-gold); border: 1px solid var(--accent-gold); 
+            padding: 8px 25px; border-radius: 50px;
+            color: #000; font-weight: 700; transition: 0.3s; font-size: 0.8rem;
+        }
+        .btn-book-nav:hover { background: #fff; color: #000; box-shadow: 0 0 15px var(--accent-gold); transform: scale(1.05); }
+        
+        .hamburger { display: none; cursor: pointer; z-index: 1001; }
+        .hamburger div { width: 25px; height: 2px; background: var(--accent-gold); margin: 5px 0; transition: 0.4s; }
+
+        /* --- HERO SECTION WITH TWIST --- */
+        .hero {
+            height: 85vh; width: 100%; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; overflow: hidden;
+            background: linear-gradient(to bottom, transparent 80%, var(--primary-dark)); 
+        }
+        .hero-video-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(10,4,18,0.9), rgba(10,4,18,0.7), var(--primary-dark));
+            z-index: -1;
+        }
+        
+        /* The Twist: Hero Logo with Orbiting Menus around it */
+        .hero-twist-container {
+            position: relative;
+            width: 450px; height: 450px;
+            display: flex; justify-content: center; align-items: center;
+            margin: 0 auto 20px auto; 
+        }
+        
+        .central-logo {
+            width: 140px; height: auto; z-index: 10;
+            animation: pulse-logo 4s infinite ease-in-out;
+            position: relative;
+            background: radial-gradient(circle, rgba(212,175,55,0.2), transparent 70%);
+            border-radius: 50%; padding: 10px;
+        }
+        @keyframes pulse-logo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(212,175,55,0.4)); } }
+
+        /* Orbit Track for Hero */
+        .hero-orbit-track {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+            animation: rotateOrbit 40s linear infinite;
+        }
+        
+        /* Small orbiting circles in hero */
+        .mini-orbit-img {
+            position: absolute; top: 0; left: 50%;
+            width: 70px; height: 70px; margin-left: -35px;
+            border-radius: 50%; border: 2px solid var(--accent-gold);
+            background: #000; overflow: hidden;
+            transform-origin: 50% 225px; 
+        }
+        .mini-orbit-img img { width: 100%; height: 100%; object-fit: cover; animation: rotateCounter 40s linear infinite; }
+        
+        .h-orb-1 { transform: rotate(0deg); }
+        .h-orb-2 { transform: rotate(60deg); }
+        .h-orb-3 { transform: rotate(120deg); }
+        .h-orb-4 { transform: rotate(180deg); }
+        .h-orb-5 { transform: rotate(240deg); }
+        .h-orb-6 { transform: rotate(300deg); }
+
+        @keyframes rotateOrbit { 100% { transform: rotate(360deg); } }
+        @keyframes rotateCounter { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+
+        .hero h1 { font-size: 3rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 20px; }
+        .gold-text { color: var(--accent-gold); font-family: var(--font-serif); font-style: italic; }
+
+        /* --- HALAL CARD --- */
+        .halal-section { padding: 0 5% 40px 5%; margin-top: -50px; position: relative; z-index: 5; }
+        .halal-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--accent-gold);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 900px; margin: 0 auto;
+            display: flex; align-items: center; gap: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .halal-icon { font-size: 3.5rem; color: var(--accent-gold); flex-shrink: 0; }
+        .halal-text h3 { font-family: var(--font-serif); font-size: 1.5rem; color: #fff; margin-bottom: 10px; }
+        .halal-text p { color: #ddd; font-size: 0.95rem; line-height: 1.6; }
+
+        /* --- MENU GRID --- */
+        .menus-section { padding: 50px 5%; background: var(--section-bg); }
+        .menus-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 40px; 
+            max-width: 1400px; margin: 0 auto;
+        }
+
+        .menu-item-container {
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            padding: 20px; transition: 0.4s; position: relative;
+        }
+        .menu-item-container:hover { transform: translateY(-10px); }
+
+        .image-circle-wrapper {
+            position: relative; width: 220px; height: 220px;
+            display: flex; justify-content: center; align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        /* Revolving Text Ring */
+        .menu-text-ring-svg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            animation: rotateText 20s linear infinite;
+        }
+        .menu-text-ring-svg text {
+            font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+            fill: var(--accent-gold); letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        .menu-img-circle {
+            width: 150px; height: 150px; border-radius: 50%;
+            overflow: hidden; border: 3px solid var(--accent-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            position: relative; z-index: 2;
+        }
+        .menu-img-circle img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .menu-item-container:hover .menu-img-circle img { transform: scale(1.1); }
+        
+        .menu-title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--accent-gold); margin-bottom: 10px; text-transform: uppercase; }
+        .menu-desc { font-size: 0.9rem; color: #ccc; line-height: 1.5; max-width: 280px; margin-bottom: 20px; }
+
+        /* See Menu Button */
+        .btn-see-menu {
+            border: 1px solid var(--accent-gold); background: transparent; color: var(--accent-gold);
+            padding: 8px 25px; border-radius: 30px; font-family: var(--font-sans); font-size: 0.8rem;
+            text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; cursor: pointer;
+        }
+        .btn-see-menu:hover { background: var(--accent-gold); color: #000; box-shadow: 0 0 15px rgba(212,175,55,0.5); }
+
+        @keyframes rotateText { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* --- MENU DETAIL OVERLAY (Black & Gold Design) --- */
+        #menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #0a0412; z-index: 10005; display: none; overflow-y: auto;
+            padding: 80px 5% 40px 5%;
+        }
+        .menu-back-btn {
+            position: fixed; top: 30px; left: 30px; z-index: 10006;
+            background: rgba(0,0,0,0.7); color: var(--accent-gold);
+            border: 1px solid var(--accent-gold); padding: 10px 20px;
+            border-radius: 50px; cursor: pointer; text-transform: uppercase;
+            font-size: 0.9rem; backdrop-filter: blur(5px); transition: 0.3s;
+        }
+        .menu-back-btn:hover { background: var(--accent-gold); color: #000; }
+
+        .menu-paper {
+            max-width: 900px; margin: 0 auto; background: #14081f;
+            border: 2px solid var(--accent-gold); padding: 50px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8); position: relative;
+        }
+        /* Gold Border Corners */
+        .menu-paper::before, .menu-paper::after {
+            content: ''; position: absolute; width: 100%; height: 100%;
+            top: 5px; left: 5px; border: 1px solid rgba(212,175,55,0.3);
+            pointer-events: none; z-index: -1;
+        }
+
+        /* Menu Header inside detail */
+        .detail-header-wrapper {
+            display: flex; flex-direction: column; align-items: center; margin-bottom: 40px;
+        }
+        .detail-title {
+            text-align: center; font-family: var(--font-serif); font-size: 2.5rem;
+            color: var(--accent-gold); margin-bottom: 10px; text-transform: uppercase;
+            border-bottom: 1px solid var(--accent-gold); padding-bottom: 20px; width: 100%;
+        }
+        .detail-intro { text-align: center; color: #ccc; margin-bottom: 20px; font-style: italic; max-width: 700px; }
+        
+        .menu-section-block { margin-bottom: 40px; }
+        .menu-section-title {
+            font-family: var(--font-serif); color: #fff; font-size: 1.5rem;
+            margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px;
+            border-bottom: 1px solid rgba(212,175,55,0.2); padding-bottom: 5px;
+        }
+        .menu-dish {
+            display: flex; flex-direction: column; 
+            margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px dashed rgba(255,255,255,0.05);
+        }
+        .dish-header { display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
+        .dish-name { color: var(--accent-gold); font-weight: 700; font-size: 1.1rem; }
+        .dish-price { color: #fff; font-weight: 400; font-size: 0.9rem; }
+        .dish-desc { display: block; color: #aaa; font-size: 0.9rem; margin-top: 5px; line-height: 1.5; }
+
+        /* --- EXPANDING FLOATING BUTTON --- */
+        .floating-container { 
+            position: fixed; bottom: 10px; right: 10px; z-index: 10004; /* MOVED VERY DOWN */
+            display: flex; flex-direction: column-reverse; align-items: center; gap: 15px; 
+        }
+        .main-float-btn {
+            width: 60px; height: 60px; border-radius: 50%; 
+            background: var(--accent-gold); color: #000;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: 0.3s; z-index: 2;
+        }
+        .main-float-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--accent-gold); }
+        
+        .sub-float-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: #fff; font-size: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-decoration: none; opacity: 0; transform: translateY(20px);
+            transition: 0.3s; pointer-events: none;
+        }
+        
+        /* Expansion Logic */
+        .floating-container.active .sub-float-btn { opacity: 1; transform: translateY(0); pointer-events: all; }
+        .float-whatsapp { background: #25D366; transition-delay: 0.1s; }
+        .float-call { background: #000; border: 1px solid var(--accent-gold); color: var(--accent-gold); transition-delay: 0.05s; }
+
+        /* --- FOOTER (Same as Index) --- */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a, #000); 
+            padding: 0; border-top: 3px solid var(--accent-gold);
+            position: relative; z-index: 2; margin-top: 50px;
+        }
+        .footer-container { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+        .footer-details {
+            padding: 40px 8%;
+            background: radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.1), transparent);
+            text-align: left;
+        }
+        .footer-logo { width: 120px; margin-bottom: 20px; }
+        .footer-desc { color: #ccc; margin-bottom: 20px; line-height: 1.5; font-size: 0.85rem; }
+        .footer-contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; color: #fff; transition: 0.3s; font-size: 0.9rem; }
+        .footer-contact-item:hover { color: var(--accent-gold); transform: translateX(5px); }
+        .footer-contact-item i { color: var(--accent-gold); }
+        .footer-map { width: 100%; height: 100%; min-height: 300px; }
+        .footer-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(90%); transition: 0.5s; }
+        .footer-map iframe:hover { filter: grayscale(0%); }
+        .copyright-strip {
+            background: var(--accent-gold); color: #000; text-align: center;
+            padding: 10px; font-weight: 600; width: 100%;
+            grid-column: span 2; font-size: 0.8rem;
+        }
+        
+        /* --- CTA STRIP --- */
+        .cta-strip {
+            background: var(--primary-purple);
+            border-top: 2px solid var(--accent-gold);
+            padding: 60px 5%; text-align: center;
+            position: relative; z-index: 2;
+        }
+
+        /* --- MOBILE NAV OVERLAY --- */
+        .mobile-nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #0a0412; z-index: 999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transform: translateY(-100%); transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .mobile-nav.active { transform: translateY(0); }
+        .mobile-nav a { font-size: 2rem; margin: 20px 0; font-family: var(--font-serif); color: var(--accent-gold); transition: 0.3s; }
+
+        .ripple {
+            position: absolute; background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%; transform: scale(0); animation: ripple 0.6s linear; pointer-events: none;
+        }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .menus-grid { grid-template-columns: 1fr; gap: 40px; }
+            .hero-twist-container { width: 300px; height: 300px; }
+            .mini-orbit-img { width: 50px; height: 50px; margin-left: -25px; transform-origin: 50% 150px; }
+            .halal-card { flex-direction: column; text-align: center; padding: 20px; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .footer-container { grid-template-columns: 1fr; }
+            .footer-map { height: 300px; }
+            .copyright-strip { grid-column: span 1; }
+            .menu-paper { padding: 30px 15px; }
+            .detail-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body class="no-scroll">
+
+    <!-- GLOBAL BACKGROUND -->
+    <div class="bg-wrapper">
+        <div class="bg-noise"></div>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- CURSOR -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- PRELOADER -->
+    <div class="preloader">
+        <div class="logo-circle-container">
+            <div class="spinner-ring"></div>
+            <img src="images/logo.png" alt="Logo" class="preloader-logo">
+        </div>
+        <p class="loading-text">Curating Flavors</p>
+    </div>
+
+    <!-- TRANSITION OVERLAY -->
+    <div class="transition-circle"></div>
+
+    <!-- EXPANDING FLOATING BUTTON -->
+    <div class="floating-container" id="floatingBtnContainer">
+        <a href="https://wa.me/447506232976" target="_blank" class="sub-float-btn float-whatsapp"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:01512301600" class="sub-float-btn float-call"><i class="fas fa-phone-alt"></i></a>
+        <div class="main-float-btn" onclick="toggleFloatingMenu()">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+    </div>
+
+    <!-- MENU DETAIL OVERLAY (HIDDEN) -->
+    <div id="menu-overlay">
+        <button class="menu-back-btn" onclick="closeMenuDetail()"><i class="fas fa-arrow-left"></i> Back to Menus</button>
+        <div class="menu-paper" id="menu-paper-content">
+            <!-- Dynamic Content Injected Here -->
+        </div>
+    </div>
+
+    <!-- MOBILE MENU (UPDATED) -->
+    <div class="mobile-nav">
+        <!-- Index Anchors -->
+        <a href="index.html" class="transition-trigger">Home</a>
+        <a href="index.html#about" class="transition-trigger">Why Us</a>
+        <a href="index.html#services" class="transition-trigger">Services</a>
+        
+        <!-- Page Links -->
+        <a href="menus.html" style="color:var(--accent-gold);" onclick="toggleMenu()">Our Menus</a>
+        <a href="team.html" class="transition-trigger">Our Team</a>
+        <a href="blog.html" class="transition-trigger">Blog</a>
+        
+        <!-- Gallery & Contact -->
+        <a href="index.html#gallery" class="transition-trigger">Gallery</a>
+        <a href="index.html#contact" class="transition-trigger">Contact</a>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">
+            <a href="index.html"><img src="images/logo.png" alt="FS Events"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="magnetic transition-trigger">Home</a></li>
+            <li><a href="index.html#about" class="magnetic transition-trigger">Why Us</a></li>
+            <li><a href="index.html#services" class="magnetic transition-trigger">Services</a></li>
+            <li><a href="menus.html" class="magnetic" style="color:var(--accent-gold);">Our Menus</a></li>
+            <li><a href="team.html" class="magnetic transition-trigger">Our Team</a></li>
+            <li><a href="index.html#contact" class="btn-book-nav ripple-effect transition-trigger">Plan Event</a></li>
+        </ul>
+        <div class="hamburger magnetic" onclick="toggleMenu()">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- TWISTED HERO SECTION -->
+    <header class="hero">
+        <div class="hero-video-container">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" style="width:100%; height:100%; object-fit:cover; opacity:0.6;" alt="Hero BG">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content" data-aos="fade-up">
+            <div class="hero-twist-container">
+                <div class="hero-orbit-track">
+                    <div class="mini-orbit-img h-orb-1"><img src="images/menu/1.jpeg"></div>
+                    <div class="mini-orbit-img h-orb-2"><img src="images/menu/2.jpeg"></div>
+                    <div class="mini-orbit-img h-orb-3"><img src="images/menu/5.jpeg"></div>
+                    <div class="mini-orbit-img h-orb-4"><img src="images/menu/7.jpeg"></div>
+                    <div class="mini-orbit-img h-orb-5"><img src="images/menu/9.jpeg"></div>
+                    <div class="mini-orbit-img h-orb-6"><img src="images/menu/13.jpeg"></div>
+                </div>
+                <img src="images/logo.png" alt="FS Logo" class="central-logo">
+            </div>
+
+            <h1 class="animate-text">A World of <span class="gold-text">Flavor</span></h1>
+            <p class="hero-sub animate-text">From intimate gatherings to grand banquets, explore our curated collections.</p>
+            
+            <!-- Hero Button Removed Per Request -->
+        </div>
+    </header>
+
+    <!-- HALAL INFO CARD -->
+    <div class="halal-section" data-aos="fade-up">
+        <div class="halal-card">
+            <i class="fas fa-check-circle halal-icon"></i>
+            <div class="halal-text">
+                <h3>Halal & Dietary Commitment</h3>
+                <p>We pride ourselves on inclusivity. All our menus can be adapted to meet strict Halal requirements, prepared in separated zones with certified suppliers. We also cater seamlessly for vegan, gluten-free, and allergen-specific needs without compromising on taste or presentation.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENUS GRID (14 ITEMS) -->
+    <section class="menus-section" id="menus-grid">
+        <div class="menus-grid">
+            
+            <!-- 1. Afternoon Tea -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-1" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-1" startOffset="0%" textLength="600">AFTERNOON TEA • CLASSIC • ELEGANT • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/1.jpeg" alt="Afternoon Tea"></div>
+                </div>
+                <h3 class="menu-title">Afternoon Tea</h3>
+                <p class="menu-desc">Hand-crafted scones with clotted cream, delicate finger sandwiches, and artisan pastries.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(1)">See The Menu</button>
+            </div>
+
+            <!-- 2. BBQs -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-2" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-2" startOffset="0%" textLength="600">BBQ GRILL • SMOKY • SUMMER • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/2.jpeg" alt="BBQs"></div>
+                </div>
+                <h3 class="menu-title">BBQs</h3>
+                <p class="menu-desc">Flame-grilled meats, marinated skewers, and vibrant seasonal salads.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(2)">See The Menu</button>
+            </div>
+
+            <!-- 3. Bowl Food -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-3" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-3" startOffset="0%" textLength="600">BOWL FOOD • SOCIAL • TASTY • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/3.jpeg" alt="Bowl Food"></div>
+                </div>
+                <h3 class="menu-title">Bowl Food</h3>
+                <p class="menu-desc">Miniature meals designed for standing receptions. Fork-friendly delights.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(3)">See The Menu</button>
+            </div>
+
+            <!-- 4. Breakfast Brunch -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-4" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-4" startOffset="0%" textLength="600">BREAKFAST • BRUNCH • FRESH • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/4.jpeg" alt="Breakfast Brunch"></div>
+                </div>
+                <h3 class="menu-title">Breakfast Brunch</h3>
+                <p class="menu-desc">From continental pastries to full cooked breakfasts and fresh coffee stations.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(4)">See The Menu</button>
+            </div>
+
+            <!-- 5. Canapes -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-5" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-5" startOffset="0%" textLength="600">CANAPES • BITES • ARTISTRY • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/5.jpeg" alt="Canapes"></div>
+                </div>
+                <h3 class="menu-title">Canapes</h3>
+                <p class="menu-desc">Exquisite bite-sized creations. A fusion of texture and flavor.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(5)">See The Menu</button>
+            </div>
+
+            <!-- 6. Carvery Stations -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-6" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-6" startOffset="0%" textLength="600">CARVERY • ROAST • TRADITION • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/6.jpeg" alt="Carvery Stations"></div>
+                </div>
+                <h3 class="menu-title">Carvery Stations</h3>
+                <p class="menu-desc">Chef-manned stations featuring succulent roast joints and rich gravies.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(6)">See The Menu</button>
+            </div>
+
+            <!-- 7. Desserts -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-7" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-7" startOffset="0%" textLength="600">DESSERTS • SWEET • INDULGE • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/7.jpeg" alt="Desserts"></div>
+                </div>
+                <h3 class="menu-title">Desserts</h3>
+                <p class="menu-desc">Decadent finales. From chocolate fondants to artisan cheese boards.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(7)">See The Menu</button>
+            </div>
+
+            <!-- 8. Evening Food -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-8" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-8" startOffset="0%" textLength="600">EVENING • SNACKS • PARTY • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/8.jpeg" alt="Evening Food"></div>
+                </div>
+                <h3 class="menu-title">Evening Food</h3>
+                <p class="menu-desc">Keep the party going with late-night favorites like gourmet sliders.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(8)">See The Menu</button>
+            </div>
+
+            <!-- 9. Finger Food -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-9" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-9" startOffset="0%" textLength="600">FINGER FOOD • BUFFET • EASY • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/9.jpeg" alt="Finger Food"></div>
+                </div>
+                <h3 class="menu-title">Finger Food</h3>
+                <p class="menu-desc">Classic and contemporary buffet bites. Ideal for corporate lunches.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(9)">See The Menu</button>
+            </div>
+
+            <!-- 10. Hog Roast -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-10" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-10" startOffset="0%" textLength="600">HOG ROAST • CRACKLING • FEAST • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/10.jpeg" alt="Hog Roast"></div>
+                </div>
+                <h3 class="menu-title">Hog Roast</h3>
+                <p class="menu-desc">Slow-roasted pork with perfect crackling, sage & onion stuffing.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(10)">See The Menu</button>
+            </div>
+
+            <!-- 11. Hot Cold Buffets -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-11" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-11" startOffset="0%" textLength="600">BUFFETS • CHEF • VARIETY • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/11.jpeg" alt="Hot Cold Buffets"></div>
+                </div>
+                <h3 class="menu-title">Chef Curated Buffets</h3>
+                <p class="menu-desc">A luxurious spread of hot dishes and cold platters.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(11)">See The Menu</button>
+            </div>
+
+            <!-- 12. Premium Grab and Go -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-12" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-12" startOffset="0%" textLength="600">GRAB & GO • LUNCH • BOXES • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/12.jpeg" alt="Grab and Go"></div>
+                </div>
+                <h3 class="menu-title">Premium Grab & Go</h3>
+                <p class="menu-desc">High-end individual lunch boxes. Healthy, convenient, and stylish.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(12)">See The Menu</button>
+            </div>
+
+            <!-- 13. Tapas Paella -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-13" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-13" startOffset="0%" textLength="600">TAPAS • PAELLA • SPANISH • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/13.jpeg" alt="Tapas Paella"></div>
+                </div>
+                <h3 class="menu-title">Tapas & Paella</h3>
+                <p class="menu-desc">Authentic Spanish flair. Giant pans of saffron-infused paella.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(13)">See The Menu</button>
+            </div>
+
+            <!-- 14. Wedding Luxury Dining -->
+            <div class="menu-item-container" data-aos="fade-up">
+                <div class="image-circle-wrapper">
+                    <svg class="menu-text-ring-svg" viewBox="0 0 220 220"><path id="text-14" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" /><text><textPath href="#text-14" startOffset="0%" textLength="600">WEDDING • LUXURY • DINING • </textPath></text></svg>
+                    <div class="menu-img-circle"><img src="images/menu/14.jpeg" alt="Wedding Brochure"></div>
+                </div>
+                <h3 class="menu-title">Wedding Dining</h3>
+                <p class="menu-desc">Our flagship culinary experience. Bespoke multi-course menus.</p>
+                <button class="btn-see-menu" onclick="openMenuDetail(14)">See The Menu</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <div class="cta-strip">
+        <h2 style="font-family: var(--font-serif); color: #fff; margin-bottom: 20px;">Tasted Something You Love?</h2>
+        <a href="index.html#contact" class="btn-book-nav ripple-effect" style="padding: 15px 40px; font-size: 1rem;">Book A Tasting</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-details">
+                <img src="images/logo.png" alt="FS Events" class="footer-logo">
+                <p class="footer-desc">Exceptional catering for weddings, corporate events, and private parties across Liverpool and the North West.</p>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> 0151 230 1600</div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> info@fscco.uk</div>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> 16 Wheathill Industrial Estate, L27 0YA</div>
+                <div class="footer-contact-item"><a href="team.html" style="color: #fff; text-decoration: none; border-bottom: 1px dashed var(--accent-gold);">Meet the Team</a></div>
+                
+                <div class="socials" style="margin-top: 30px;">
+                    <a href="#" style="color:var(--accent-gold); margin-right:15px; font-size:1.5rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color:var(--accent-gold); margin-right:15px; font-size:1.5rem;"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-map">
+                <iframe src="https://maps.google.com/maps?q=Four+Seasons+Catering+Ltd,+16+Wheathill+Industrial+Estate,+Liverpool+L27+0YA&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="copyright-strip">
+                &copy; 2026 Four Seasons Catering Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script>
+        // --- PRELOADER & SCROLL ---
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to(".preloader", {
+                opacity: 0, duration: 1, delay: 1.0, 
+                onComplete: () => {
+                    document.body.classList.remove("no-scroll");
+                    document.querySelector('.preloader').style.display = 'none';
+                }
+            });
+        });
+
+        const lenis = new Lenis({ duration: 1.2, smooth: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // --- INIT LIBRARIES ---
+        AOS.init({ duration: 800, offset: 30, once: true });
+
+        // --- MENU DATA OBJECT (FULL TEXT) ---
+        const menuData = {
+            1: {
+                title: "Premium Afternoon Tea",
+                intro: "Curated for Corporate Events, Buffets & Luxury Weddings. Standard crockery & cutlery included.",
+                img: "images/menu/1.jpeg",
+                sections: [
+                    {
+                        title: "Classic English Afternoon Tea (Corp £20 / Wed £26 pp)",
+                        items: [
+                            {name: "Sandwiches", desc: "Crustless finger sandwiches (assorted): Egg mayo & cress (V, NF), Light tuna mayo & cucumber (Fish, NF), Ham & wholegrain mustard (DF, NF), Cheddar & tomato chutney (V, NF), Cucumber & cream cheese (V, NF)."},
+                            {name: "Savouries", desc: "Mini leek & potato tartlets (warm) (V, NF), Coronation chicken bites (NF), Light smoked salmon canapé (Fish, NF)."},
+                            {name: "Sweets", desc: "Fruit scone with clotted cream & jam (V, NF), Victoria sponge (V, NF), Chocolate brownie (V, NF)."}
+                        ]
+                    },
+                    {
+                        title: "Savoury Variation (Corp £20.50 / Wed £29 pp)",
+                        items: [
+                            {name: "Sandwiches", desc: "Roast beef, horseradish & rocket (DF, NF), Mature cheddar & caramelised onion (V, NF), Chicken Caesar, Smoked ham, cheddar & pickle (NF), Hummus & roasted pepper (VG, DF, NF)."},
+                            {name: "Savouries", desc: "Artisan sausage roll (NF), Goats cheese & caramelised onion quiche (V, NF), Sweet-pickle topped pork pie (NF), Mini beef Wellington bites (NF), Warm mini leek & potato tartlets (V, NF)."},
+                            {name: "Sweets", desc: "Fruit scone with clotted cream & jam (V, NF), Summer berry Eton Mess (V, GF, NF), Chocolate brownie (V, NF)."}
+                        ]
+                    },
+                    {
+                        title: "Premium Celebration (Corp £33 / Wed £42 pp)",
+                        items: [
+                            {name: "Premium Sandwiches", desc: "Smoked salmon, dill & lemon crème fraiche (Fish, NF), Roast chicken & tarragon mayo (NF), Truffled egg mayo on brioche (V, NF), Cucumber, dill & whipped feta on rye (V, NF), Crayfish & citrus crème (Shellfish, NF)."},
+                            {name: "Savouries", desc: "Mini goats cheese tart (V, NF), Mini artisan sausage roll (NF), Lobster & crayfish cocktail verrine (Shellfish, NF), Truffled mushroom vol-au-vent (V, NF), Duck confit tartlet (NF)."},
+                            {name: "Sweets", desc: "Fruit scone, Victoria sponge, Summer berry Eton Mess, Chocolate brownie, Choice of two premium items (teardrop or delice)."}
+                        ]
+                    },
+                    {
+                        title: "Upgrades & Staffing",
+                        items: [
+                            {name: "Hire", desc: "Premium vintage China & cutlery hire (£3.50–£5.00 pp). Three-tier stands (£6.00–£10.00 per set)."},
+                            {name: "Staffing", desc: "Dedicated Tea Butler (£35–£45 ph). Cake cutting (£1.50–£3.00 pp)."},
+                            {name: "Beverages", desc: "Prosecco welcome drink (£6-£9). Champagne upgrade (£12-£18). Specialty tea & coffee station (£2.50-£6.50)."}
+                        ]
+                    }
+                ]
+            },
+            2: {
+                title: "BBQ Menu Collection",
+                intro: "A luxury BBQ service redefining outdoor dining. Chef-led cooking, fully managed service, premium ingredients. Includes professional chef, setup, equipment, and biodegradable tableware.",
+                img: "images/menu/2.jpeg",
+                sections: [
+                    {
+                        title: "Primero BBQ (£19.95 pp, Min 50)",
+                        items: [
+                            {name: "Salads", desc: "Seasonal mixed leaves (v, vg, gf), Coleslaw with red cabbage & Dijon, Roasted Crushed Jersey Royals with mustard-honey dressing."},
+                            {name: "Mains", desc: "4oz homemade smashed steak burgers (gf), Premium 8” bangers with crispy onions (gf), Boneless tandoori chicken finished with mint yoghurt (gf)."},
+                            {name: "Vegetarian", desc: "Grilled halloumi with roasted tomatoes & herbs (v, gf), BBQ-spiced corn on the cobettes (v, vg)."}
+                        ]
+                    },
+                    {
+                        title: "Segundo BBQ (£29.95 pp, Min 50)",
+                        items: [
+                            {name: "Salads", desc: "Rocket, lollo rosso & feta with nectarines, Charred baby plum tomatoes & mozzarella, Crushed Jersey royals with basil oil & pine nuts."},
+                            {name: "Mains", desc: "Butterfly chicken breast, Minute steak with herbed butter, 4oz steak smash patties with applewood cheddar, King prawn skewers with chilli & garlic."},
+                            {name: "Vegetarian", desc: "Grilled halloumi & roasted pepper skewers, Sweet potato & butternut squash burger."}
+                        ]
+                    },
+                    {
+                        title: "Tercero BBQ (£39.95 pp, Min 50)",
+                        items: [
+                            {name: "Salads", desc: "Leafy Salad with Feta & Sun-Blushed Tomatoes, Roasted Mediterranean Vegetable Salad, Cous Cous with Pomegranate, Pesto Potatoes."},
+                            {name: "Meats", desc: "Feather-cut chicken with lemon & oregano, 28-Day Dry-Aged Rib Eye Steak, Salmon Parcel with Ginger & Lemongrass."},
+                            {name: "Vegetarian", desc: "Cauliflower Steak & Halloumi, Jerk Portobello Mushroom Burger."}
+                        ]
+                    },
+                    {
+                        title: "Cuarto BBQ (£49.95 pp, Min 50)",
+                        items: [
+                            {name: "Salads", desc: "Rocket & Pear with blue cheese, Grilled Halloumi & Quinoa, Baby Gem & Watercress."},
+                            {name: "Meats & Fish", desc: "Fillet steak with peppercorn sauce, Sizzling pork loin with honey-sesame, Garlic chicken kebab, Plancha-grilled sea bass & Salmon fillet."},
+                            {name: "Vegetarian", desc: "Grilled paneer skewers, Falafel & Chickpea patties, Asparagus with rosemary & parmesan."}
+                        ]
+                    },
+                    {
+                        title: "Desserts & Extras",
+                        items: [
+                            {name: "Luxury Mini Dessert (£6.50pp)", desc: "Mini tiramisu, Pavlova, Eton mess, Chocolate mousse, Lemon posset."},
+                            {name: "Summer Dessert (£7.50pp)", desc: "Pancakes with grilled banana/pineapple & caramel sauce."},
+                            {name: "Upgrades", desc: "Crockery Upgrade (£3.50pp), Sides (£6pp - Fries/Onion Rings)."}
+                        ]
+                    }
+                ]
+            },
+            3: {
+                title: "Bowl Food Collection",
+                intro: "Premium, chef-crafted dishes designed for weddings, corporate events and private dining.",
+                img: "images/menu/3.jpeg",
+                sections: [
+                    {
+                        title: "Signature Bowls (£8.50 - £11.50)",
+                        items: [
+                            {name: "Meat", desc: "Chicken Katsu Curry (df), Moroccan Chicken with cous cous, Chicken, Chorizo & Butterbean Stew (gf), British Beef Cottage Pie (gf)."},
+                            {name: "Fish", desc: "Smoked Fisherman’s Pie (gf), Lemon & Herb Crusted Cod with spinach & pea purée, Panko Cod Bites with katsu sauce."},
+                            {name: "Vegetarian/Vegan", desc: "Grilled Vegetable Tagine (vg), Orecchiette with pesto & olives (vg, n), Roasted Cauliflower & Lentil Bowl (vg, n)."}
+                        ]
+                    },
+                    {
+                        title: "Premium Bowls (£12 - £15.50)",
+                        items: [
+                            {name: "Premium Meat", desc: "Korean BBQ Beef (df), Slow-Braised Short Rib Bourguignon (gf), Confit Duck with parsnip purée (gf), Steak & Ale Pie."},
+                            {name: "Premium Fish", desc: "Miso Cod with sticky rice (df), Seared Scallop Bowl with pea purée (gf), Thai Red Prawn Curry (gf), Monkfish & Chorizo Cassoulet (gf)."},
+                            {name: "Premium Veg", desc: "Korean Gochujang Tofu Bowl (vg), Persian Herb Bowl with feta (v), Buddha Bowl (vg)."}
+                        ]
+                    },
+                    {
+                        title: "Full Plated Option",
+                        items: [
+                            {name: "Pricing", desc: "Signature Plate (£14-£17.50), Premium Plate (£18-£24). Minimum order 10 bowls/20 plates."}
+                        ]
+                    }
+                ]
+            },
+            4: {
+                title: "Breakfast & Brunch",
+                intro: "Premium Corporate & Event Breakfasts. Start the day with gourmet rolls, healthy pots, or a full English experience.",
+                img: "images/menu/4.jpeg",
+                sections: [
+                    {
+                        title: "Hot Breakfast Items",
+                        items: [
+                            {name: "Breakfast Rolls", desc: "Bacon (£5), Sausage (£5), Egg & Avocado (£6), Bacon & Sausage (£6), BLT (£5.25), Bacon & Cheese Toasted (£5.50)."},
+                            {name: "Full English (£15)", desc: "Grilled bacon, sausages, scrambled eggs, mushrooms, tomatoes, black pudding, beans, sauté potatoes."},
+                            {name: "Light Breakfast (£10)", desc: "Scrambled eggs, grilled bacon, tomatoes, toast."}
+                        ]
+                    },
+                    {
+                        title: "Cold & Continental",
+                        items: [
+                            {name: "Pastries", desc: "Breakfast Pastry Platter (£3), Premium Selection (£4), Filled Croissants (£5)."},
+                            {name: "Healthy Pots", desc: "Granola Yoghurt Pot (£3.50), Vegan Coconut Granola (£3.80), Overnight Oats (£3.50)."},
+                            {name: "Fruit", desc: "Fresh Fruit Platter (£2.95), Seasonal Fruit Bowl (£18)."}
+                        ]
+                    },
+                    {
+                        title: "Breakfast Packages",
+                        items: [
+                            {name: "Light Continental (£8)", desc: "Mini Danish & croissant, yoghurt pot, fruit, juice."},
+                            {name: "Premium Continental (£11.50)", desc: "Filled croissant, premium pastry, fruit skewer, oats, juice."},
+                            {name: "Gourmet Rolls (£6.50)", desc: "Choice of roll + Sauté potatoes + Tea/Coffee."},
+                            {name: "Executive Hot (£15)", desc: "Hot roll, croissant, yoghurt pot, fruit, unlimited tea/coffee."},
+                            {name: "Boardroom (£17.95)", desc: "Full English, premium pastry, oats, fruit, fresh juice, tea/coffee."}
+                        ]
+                    }
+                ]
+            },
+            5: {
+                title: "Luxury Canapés & Manapés",
+                intro: "Want some suave canapes in Merseyside? Cosmopolitan canapes in Cheshire? Or luxury Canapes on the Wirral? Stimulating mouthfuls to keep your mingling guests entertained. We cater for your tastes, from delicate buttery pastry to tender fish and gooey pudding canapes.",
+                img: "images/menu/5.jpeg",
+                sections: [
+                    {
+                        title: "Meat Canapés",
+                        items: [
+                            {name: "Chicken Yakitori Skewers", desc: "Toasted sesame, glossy soy glaze, gentle sweetness and char."},
+                            {name: "Roasted English Beef on Polenta (GF)", desc: "Soft toasted polenta, horseradish cream, fresh watercress."},
+                            {name: "Seared Marinated Chicken Skewers (GF)", desc: "Flame-grilled, lightly spiced, beautifully tender."},
+                            {name: "Mini Chicken Tikka Naans", desc: "Warm soft naan, cucumber & mint raita."},
+                            {name: "Pepperoni Caprese Bites (GF)", desc: "Cherry tomato, mozzarella pearls, basil vinaigrette."},
+                            {name: "Chicken Caesar Spoon (GF)", desc: "Baby gem, quail egg, smoked anchovy essence."},
+                            {name: "Andalucian Spiced Chicken Skewers (GF)", desc: "Apricot, roast onion, warm aromatic spices."},
+                            {name: "Ham Hock Terrine (GF)", desc: "Piccalilli, micro herbs, rustic yet refined."}
+                        ]
+                    },
+                    {
+                        title: "Warm Savouries",
+                        items: [
+                            {name: "Spinach & Goat’s Cheese Tartlets (V)", desc: "Flaky pastry, warm creamy filling."},
+                            {name: "Seared Chorizo on Potato Tortilla (GF)", desc: "Finished with a touch of spicy sriracha."},
+                            {name: "Mini Jacket Potatoes (V, GF)", desc: "Sour cream, chives, sea salt."},
+                            {name: "Mini Yorkshire Puddings", desc: "Roast beef, horseradish cream."},
+                            {name: "Duck Salad Spoon", desc: "Hoisin glaze, cucumber, mango."},
+                            {name: "Prosciutto-Wrapped Asparagus (GF)", desc: "Lightly roasted mozzarella centre."},
+                            {name: "Baby Potato Skins (GF)", desc: "Chorizo & mozzarella."},
+                            {name: "Chicken Parmesan Meatballs (GF)", desc: "Served on a fork with oregano salsa."},
+                            {name: "Mini Beef Taquitos", desc: "Crisp shell, smooth guacamole."},
+                            {name: "Hot Honey Hoisin Chipolatas", desc: "Black sesame charcoal finish."},
+                            {name: "Halloumi & Smoked Bacon Rolls (GF)", desc: "Sweet, salty, irresistible."},
+                            {name: "Lamb Kofta Bites (GF)", desc: "Cooling tzatziki."},
+                            {name: "BBQ Pork Belly Bites (GF)", desc: "Pickled cucumber garnish."},
+                            {name: "Maple Pulled Pork Filo Cigars", desc: "Pineapple salsa, sweet-savoury balance."}
+                        ]
+                    },
+                    {
+                        title: "Vegetarian & Vegan",
+                        items: [
+                            {name: "Beetroot Bruschetta (V)", desc: "Goat’s cheese, balsamic syrup."},
+                            {name: "Caramelised Hot Honey Halloumi (V, GF)", desc: "Sweet, sticky, indulgent."},
+                            {name: "Pea, Feta & Watercress Vol-au-Vents", desc: "Light, fresh, elegant."},
+                            {name: "Caprese Skewers (V, GF)", desc: "Basil pesto, olive, cherry tomato."},
+                            {name: "Tandoori Halloumi (V, GF)", desc: "Cumin & mint yoghurt."},
+                            {name: "Mediterranean Veg Tarts (V, VG)", desc: "Basil-infused pastry, roasted vegetables."},
+                            {name: "Spiced Paneer with Cucumber Ribbon (V, VG)", desc: "Fragrant, colourful, vibrant."},
+                            {name: "Cauliflower Bhaji (V, VG, GF)", desc: "Mango salsa topping."},
+                            {name: "Whipped Feta Basil Cones (V)", desc: "Roasted tomato, balsamic glaze."}
+                        ]
+                    },
+                    {
+                        title: "Fish & Seafood",
+                        items: [
+                            {name: "Cured Sea Trout Blinis", desc: "Chive crème fraiche."},
+                            {name: "Prawn Cocktail Spoon (GF)", desc: "Baby gem, Marie Rose."},
+                            {name: "Smoked Salmon on Malted Bread", desc: "Lemon & chive."},
+                            {name: "Smoked Salmon & Dill Crostini", desc: "Crisp base, fresh herbs."}
+                        ]
+                    },
+                    {
+                        title: "Sweet Canapés",
+                        items: [
+                            {name: "Eton Mess Shot (V)", desc: "Strawberries, meringue, cream."},
+                            {name: "Rainbow Fruit Salad Cone (V, VG)", desc: "Mini waffle cone, colourful freshness."},
+                            {name: "Mini Volcano Pavlova (V, GF)", desc: "Raspberry centre."},
+                            {name: "Mini Victoria Sponges (V)", desc: "A classic British favourite."}
+                        ]
+                    },
+                    {
+                        title: "Special & Soup Shots",
+                        items: [
+                            {name: "Frozen Fruit Skewer (V, VG, GF)", desc: "With Prosecco shot. Sparkling welcome."},
+                            {name: "Hot Chocolate Shot (V, GF)", desc: "Marshmallows & whipped cream."},
+                            {name: "Soup Shots", desc: "Roasted Pepper, Parsnip & Apple, Creamed Pea & Mint, Porcini Mushroom, Cucumber & Mint."}
+                        ]
+                    },
+                    {
+                        title: "Manapés (Substantial)",
+                        items: [
+                            {name: "Chicken/Veg Fajitas & Tacos", desc: "Warm tortillas or soft tacos with salsa."},
+                            {name: "Caesar Basket (V)", desc: "Crisp lettuce, parmesan, pastry cup."},
+                            {name: "Falafel Pita (V, VG)", desc: "Soft pita, falafel, tahini."},
+                            {name: "Fish Goujon & Fries", desc: "Crispy fish bites with fries."},
+                            {name: "Lamb Skewers (GF)", desc: "Tender marinated lamb grilled."},
+                            {name: "Mini Sausages & Mash", desc: "Comforting classic."},
+                            {name: "Beef Lasagne Ciabatta Cup", desc: "Slow-cooked beef lasagne."},
+                            {name: "Open Steak Sub", desc: "Sliced steak on artisan bread."},
+                            {name: "Yorkshire Wrap with Beef", desc: "Roast beef wrapped in Yorkshire pudding."},
+                            {name: "Pulled Pork Waffle Sandwich", desc: "Sweet waffle, smoky pork."},
+                            {name: "Hot Chilli Beef Taco Cups", desc: "Spiced beef, fresh salsa."},
+                            {name: "Mini Slider Burgers", desc: "Bacon & Cheese."}
+                        ]
+                    }
+                ]
+            },
+            6: {
+                title: "Carvery Stations",
+                intro: "A theatre of food with slow-roasted meats and rich accompaniments. Includes crockery, cutlery, linen, and staff.",
+                img: "images/menu/6.jpeg",
+                sections: [
+                    {
+                        title: "Carvery Meats (Choose 2)",
+                        items: [
+                            {name: "Selections", desc: "Breast of turkey with thyme (gf), Topside of beef brushed with grain mustard (gf), Loin of pork with sea salt & pepper (gf), Gammon ham glazed with honey & cinnamon (gf)."}
+                        ]
+                    },
+                    {
+                        title: "Accompaniments",
+                        items: [
+                            {name: "Potatoes (Choose 2)", desc: "Roasted, Mashed, Baby new, Dauphinoise, Crushed baby, Roasted Jersey Royals, Mustard cheddar mash."},
+                            {name: "Vegetables (Choose 3)", desc: "Braised cabbage, Brussel sprouts, Honey roasted roots, Creamed spinach, Cauliflower cheese, Carrot & swede, Broccoli, Peas, Beans."}
+                        ]
+                    },
+                    {
+                        title: "Carved Buffet Option",
+                        items: [
+                            {name: "Meats", desc: "Maple & mustard glazed ham, Roast beef studded with Rosemary, Whole poached side of salmon."},
+                            {name: "Salads", desc: "Rocket salad, Charred veg with red pesto, Caesar pasta, Butternut & feta, Pea & feta frittata, Sweet potato wedges."}
+                        ]
+                    },
+                    {
+                        title: "Pricing & Setup",
+                        items: [
+                            {name: "Standard Premium (£26 pp)", desc: "2 carved meats + 3 sides."},
+                            {name: "Signature (£28-34 pp)", desc: "3 carved meats + 4-5 sides."},
+                            {name: "Luxury (£36-45 pp)", desc: "3 meats + premium sides."},
+                            {name: "Fees", desc: "Station setup (£95-£150), Chafing dishes (£8-£12), Serving platters (£25-£45)."}
+                        ]
+                    }
+                ]
+            },
+            7: {
+                title: "Premium Desserts",
+                intro: "Curated for Corporate Events, Buffets & Luxury Weddings.",
+                img: "images/menu/7.jpeg",
+                sections: [
+                    {
+                        title: "Cheesecakes (10\")",
+                        items: [
+                            {name: "Luxury Cheesecakes", desc: "Baked or chilled options (10\"). Corp: £45–£55 / Wedding: £65–£85. (Milk, Gluten, Egg)."},
+                            {name: "Baked Cheesecakes", desc: "Corporate: £55–£65 / Wedding: £75–£95. (Milk, Gluten, Egg)."},
+                            {name: "Individual Portions", desc: "Corporate: £4.50–£5.00 / Wedding: £6.00–£7.50."}
+                        ]
+                    },
+                    {
+                        title: "Whole Cakes & Gateaux (10\")",
+                        items: [
+                            {name: "Luxury Gateaux", desc: "Corp: £45–£55 / Wed: £65–£85."},
+                            {name: "Premium Gateaux", desc: "Red Velvet, Biscoff, Sticky Toffee. Corp: £55–£65 / Wed: £75–£95."},
+                            {name: "Chocolate Fudge Cake", desc: "Triple Layer. Corp: £55–£65 / Wed: £75–£95."}
+                        ]
+                    },
+                    {
+                        title: "Individual Luxury Selection",
+                        items: [
+                            {name: "Wedding Teardrop Collection", desc: "Corp: £5.50 / Wed: £7.50."},
+                            {name: "Delices (Mirror-Glazed)", desc: "Corp: £4.50 / Wed: £6.00."},
+                            {name: "Premium Tarts", desc: "Chocolate Garden Pot, Fondant Tart, S'mores Tart. Corp: £5.50 / Wed: £7.50."}
+                        ]
+                    },
+                    {
+                        title: "Mini Desserts",
+                        items: [
+                            {name: "Selection", desc: "Mini Tarts, Pavlovas, Eclairs, Macarons. Pricing approx £3.00 - £4.50."}
+                        ]
+                    }
+                ]
+            },
+            8: {
+                title: "Evening Food & Manapés",
+                intro: "Substantial bites perfect for weddings, corporate events & late-night celebrations.",
+                img: "images/menu/8.jpeg",
+                sections: [
+                    {
+                        title: "Evening Food Classics",
+                        items: [
+                            {name: "Hot Rolls", desc: "Extra Thick Bacon & Sausage Barms, Naked Pork Dawg, BBQ Pulled Pork Baps."},
+                            {name: "Burgers", desc: "Perfect Burger (Beef), Four Seasons Fried Chicken Burger, Falafel Burger (v)."},
+                            {name: "Fish & Chips Style", desc: "Fresh Cod Finger Butty with Mushy Peas, Mini Halloumi & Chips."},
+                            {name: "Street Food", desc: "Loaded Crispy Fries (Cheese/Sauces), Vegan Dog, Char-Grilled Chicken Flatbreads."}
+                        ]
+                    },
+                    {
+                        title: "Manapés (Substantial Canapés)",
+                        items: [
+                            {name: "Wraps & Tacos", desc: "Chicken/Veg Fajitas, Chicken Tacos, Yorkshire Wrap with Beef, Hot Chilli Beef Taco Cups."},
+                            {name: "Bites", desc: "Falafel Pita, Fish Goujon & Fries, Lamb Skewers, Mini Sausages & Mash."},
+                            {name: "Savoury", desc: "Spinach & Pine Nut Quiches, Beef Lasagne Ciabatta Cup, Open Steak Sub, Pulled Pork Waffle, Slider Burgers."}
+                        ]
+                    }
+                ]
+            },
+            9: {
+                title: "Finger Food & Lunch",
+                intro: "Premium Corporate Catering Liverpool — Office Catering — Private Dining.",
+                img: "images/menu/9.jpeg",
+                sections: [
+                    {
+                        title: "Office Lunch Selection (£13)",
+                        items: [
+                            {name: "Includes", desc: "Artisan sandwich selection, Roasted Med Veg Pasta pot OR Protein pot, Farmers crisps, Guest traybake & mini cake, Fresh fruit pots."}
+                        ]
+                    },
+                    {
+                        title: "Global Flavours Buffet (£20)",
+                        items: [
+                            {name: "Indian Fusion", desc: "Chicken tikka skewers, Kofta, Samosas, Onion bhajis, Spring rolls, Harissa cauliflower bites."},
+                            {name: "Sides", desc: "Sandwiches, Hummus & crudités, Farmers crisps, Cake, Fruit."}
+                        ]
+                    },
+                    {
+                        title: "Heritage English Buffet (£20)",
+                        items: [
+                            {name: "Classics", desc: "Sandwiches, Mini artisan quiche, Marinated chicken skewer, Cheese & onion rolls, Pork pie, Hog roast sausage roll, Scotch eggs."},
+                            {name: "Sides", desc: "Coleslaw, Potato salad, Ploughman’s pot, Beetroot slaw, Lemon drizzle cake, Fruit."}
+                        ]
+                    },
+                    {
+                        title: "Modern Fusion / Superfood (£20)",
+                        items: [
+                            {name: "Fusion", desc: "Nduja chicken, Tandoori salmon, Sweet potato skewers, Spinach filo rolls, Couscous bowl."},
+                            {name: "Superfood", desc: "Superfood salad (spinach/kale/lentils), Paella chicken skewers, Beetroot hummus, Roasted salmon, Energy bites."}
+                        ]
+                    }
+                ]
+            },
+            10: {
+                title: "Hog Roast Collection",
+                intro: "Slow-roasted on site for a dramatic, aromatic centrepiece. Fully managed service.",
+                img: "images/menu/10.jpeg",
+                sections: [
+                    {
+                        title: "Standard Package (£995 - up to 50)",
+                        items: [
+                            {name: "Menu", desc: "Slow-roasted pulled pork, soft rolls, homemade apple sauce, sage & onion stuffing, mini roasties, chipolatas, 3 salads (mixed leaves, coleslaw, potato), crackling."},
+                            {name: "Service", desc: "Chef, setup, biodegradable plates, cutlery, napkins, waste removal."}
+                        ]
+                    },
+                    {
+                        title: "Premium Experience (£1995 - up to 80)",
+                        items: [
+                            {name: "Menu", desc: "Free-range whole hog, Brioche/Ciabatta rolls, Apple sauce, Stuffing, Honey glazed chipolatas, Garlic mini roasties."},
+                            {name: "Salads & Extras", desc: "4 premium salads (Med leaf, Moroccan cous cous, Slaw, Potato). Porchetta seasoning."},
+                            {name: "Service", desc: "Premium buffet décor, gazebo, luxury serviettes, chef & service team."}
+                        ]
+                    },
+                    {
+                        title: "Info",
+                        items: [
+                            {name: "Capacity", desc: "Whole hog serves 80-120. Smaller/Multiple roasts available."},
+                            {name: "Extras", desc: "Crushed Jersey Potatoes (£2pp), Desserts (£6.50pp), Crockery Upgrade (£3.50pp)."}
+                        ]
+                    }
+                ]
+            },
+            11: {
+                title: "Chef Curated Buffets",
+                intro: "Hot and cold spreads designed for effortless hosting. Includes one Hot Dish + Salads + Savouries.",
+                img: "images/menu/11.jpeg",
+                sections: [
+                    {
+                        title: "Option 1: Fresh & Mediterranean (£25 pp)",
+                        items: [
+                            {name: "Hot Dish", desc: "Choose one Signature Bowl Food."},
+                            {name: "Salads", desc: "Heritage tomato & burrata, Moroccan spiced cous cous, Roasted veg & pearl barley."},
+                            {name: "Platters", desc: "Sandwiches, Tikka Skewers, Goats Cheese Focaccia, Spanish Tortilla, Hummus, Prawn Skewers."}
+                        ]
+                    },
+                    {
+                        title: "Option 2: Classic British (£28 pp)",
+                        items: [
+                            {name: "Hot Dish", desc: "Choose one Signature Bowl Food."},
+                            {name: "Salads", desc: "Baby gem Caesar, Roasted beetroot & walnut, Mustard new potato."},
+                            {name: "Platters", desc: "Artisan rolls, Honey Ham/Turkey/Beef Platter, Hoisin Chicken, Sausage Rolls, Kofte Kebabs, Chicken Satay."}
+                        ]
+                    },
+                    {
+                        title: "Option 3: Elegant Seasonal (£32 pp)",
+                        items: [
+                            {name: "Hot Dish", desc: "Choose TWO Premium Bowl Foods."},
+                            {name: "Salads", desc: "Roasted butternut & feta, Spinach & honey-roasted fig, Wild rice & pomegranate."},
+                            {name: "Platters", desc: "Bruschetta, Asparagus & Prosciutto, Char-grilled pepper focaccia, Antipasti board, Mini Yorkshire Puddings."}
+                        ]
+                    }
+                ]
+            },
+            12: {
+                title: "Premium Grab & Go",
+                intro: "Fast, convenient and beautifully presented lunch bags for corporate meetings and events.",
+                img: "images/menu/12.jpeg",
+                sections: [
+                    {
+                        title: "Everyday Essentials (£7.00)",
+                        items: [
+                            {name: "Basic", desc: "Cheese/Ham sandwich, Walkers crisps, Yoghurt tube, Fruit, Carton drink."}
+                        ]
+                    },
+                    {
+                        title: "Menu A: Classic Corporate (£11.50)",
+                        items: [
+                            {name: "Content", desc: "Chef’s choice artisan sandwich, Fresh whole fruit, Pipers Crisps, Branded chocolate bar, Branded drink."}
+                        ]
+                    },
+                    {
+                        title: "Menu B: Balanced & Fresh (£13.00)",
+                        items: [
+                            {name: "Content", desc: "Chef’s choice artisan sandwich, Seasonal fruit salad pot, Pipers Crisps, Chocolate bar, Drink."}
+                        ]
+                    },
+                    {
+                        title: "Menu C: Indulgent Executive (£15.00)",
+                        items: [
+                            {name: "Content", desc: "Artisan premium sandwich/wrap, Protein pot (chicken/tuna/veg), Luxury dessert (brownie/blondie), Pipers Crisps, Premium drink, Fresh fruit."}
+                        ]
+                    },
+                    {
+                        title: "Supplements",
+                        items: [
+                            {name: "Add-Ons", desc: "Salad Swap (+£3), Snack Add-Ons (+£3: Sausage roll, Scotch egg, Samosa, Pasty)."}
+                        ]
+                    }
+                ]
+            },
+            13: {
+                title: "Tapas & Paella Collection",
+                intro: "Authentic Spanish flavors cooked live for theatre and aroma. Perfect for outdoor weddings & corporate events.",
+                img: "images/menu/13.jpeg",
+                sections: [
+                    {
+                        title: "Tapas Collection",
+                        items: [
+                            {name: "Meat & Fish", desc: "Chicken Wings with Salsa, Tuna Empanadas, Prawn Piri Piri, Albondigas (Meatballs), Serrano Ham & Melon, Prawn & Bacon Brochettes, Chorizo Tortilla, Lamb Skewers."},
+                            {name: "Vegetarian", desc: "Halloumi Skewers, Patatas Bravas, Garlic Mushrooms, Tortilla Española, Goat’s Cheese Crostini, Gazpacho Shot."}
+                        ]
+                    },
+                    {
+                        title: "Paella Experience (£19.95 pp)",
+                        items: [
+                            {name: "Options", desc: "Mixed, Seafood, Chicken & Chorizo, Valencian, Vegetarian, Vegan."},
+                            {name: "Service", desc: "Live cooking, chef service, biodegradable plates. Serves 50+ guests."}
+                        ]
+                    },
+                    {
+                        title: "Fiesta Package (£34.95 pp)",
+                        items: [
+                            {name: "Includes", desc: "4 Tapas dishes, 2 Paellas, Baby leaf salad, Roasted veg salad, Crushed Jersey potatoes, Rustic breads, Basque cheesecake."}
+                        ]
+                    }
+                ]
+            },
+            14: {
+                title: "Wedding Luxury Dining",
+                intro: "Refined plated dining designed to elevate your special moment. 35+ years of chef-led expertise.",
+                img: "images/menu/14.jpeg",
+                sections: [
+                    {
+                        title: "Starters",
+                        items: [
+                            {name: "Selection", desc: "Chicken Liver Parfait, Garlic & Chilli Tiger Prawns, Ham Hock Terrine, Aromatic Duck Salad, Goat’s Cheese Mousse, Grilled Halloumi, Burrata & Heritage Tomato, Grilled Aubergine Stack, Gardeners’ Broth."}
+                        ]
+                    },
+                    {
+                        title: "Main Courses",
+                        items: [
+                            {name: "Meat", desc: "Hot Honey Roasted Chicken, Roasted Topside of Beef, Stuffed Chicken Breast, Cider-Braised Pork Belly, Guinness-Braised Beef Blade, Roast Rump of Lamb (+£5), Seared Duck Breast (+£5)."},
+                            {name: "Fish", desc: "Herb-Crusted Cod, Glazed Salmon Fillet (+£5)."},
+                            {name: "Vegetarian", desc: "Summer Vegetable Risotto, Moroccan Filo Parcel, Asparagus & Parmesan Tart, Roasted Baby Beets & Goat’s Cheese."}
+                        ]
+                    },
+                    {
+                        title: "Desserts",
+                        items: [
+                            {name: "Selection", desc: "Mini Trio Dessert, Eton Mess, Chocolate Tart, Sticky Toffee Bar, Baileys Panna Cotta, Chocolate Brownie, Blackcurrant Delice."}
+                        ]
+                    },
+                    {
+                        title: "Children's Menu",
+                        items: [
+                            {name: "Options", desc: "Garlic Dough Balls, Melon Boats, Roast Chicken, Cheeseburger, Pasta, Ice Cream."}
+                        ]
+                    },
+                    {
+                        title: "Packages",
+                        items: [
+                            {name: "Sapphire (£50)", desc: "3 Course Menu."},
+                            {name: "Gold (£70)", desc: "4 Handmade Canapés, 3 Course Menu, Tea/Coffee."},
+                            {name: "Platinum (£95)", desc: "5 Handmade Canapés, 3 Course Menu, Drinks Service, Evening Food, Enhanced Staffing, Tasting."}
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // --- MENU INTERACTION LOGIC (Circle Reveal & Dynamic Content) ---
+        function openMenuDetail(id) {
+            const data = menuData[id];
+            if(!data) return; 
+
+            // 1. Populate Data
+            const container = document.getElementById('menu-paper-content');
+            
+            // Build Header with Revolving Text & Image
+            let html = `
+                <div class="detail-header-wrapper">
+                    <div class="image-circle-wrapper" style="width: 250px; height: 250px; margin-bottom:30px;">
+                        <svg class="menu-text-ring-svg" viewBox="0 0 220 220">
+                            <path id="text-detail" d="M 110, 110 m -100, 0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0" fill="none" />
+                            <text><textPath href="#text-detail" startOffset="0%" textLength="600">${data.title.toUpperCase()} • FOUR SEASONS • </textPath></text>
+                        </svg>
+                        <div class="menu-img-circle" style="width: 170px; height: 170px;">
+                            <img src="${data.img}" alt="${data.title}">
+                        </div>
+                    </div>
+                    <h2 class="detail-title">${data.title}</h2>
+                    <p class="detail-intro">${data.intro}</p>
+                </div>
+            `;
+            
+            // Build Sections
+            if (data.sections.length > 0) {
+                data.sections.forEach(section => {
+                    html += `<div class="menu-section-block"><h3 class="menu-section-title">${section.title}</h3>`;
+                    section.items.forEach(item => {
+                        html += `<div class="menu-dish">
+                                    <div class="dish-header">
+                                        <span class="dish-name">${item.name}</span>
+                                    </div>
+                                    <span class="dish-desc">${item.desc}</span>
+                                 </div>`;
+                    });
+                    html += `</div>`;
+                });
+            } else {
+                html += `<div style="text-align:center; color:#888;">Menu details coming soon. Please contact us for a bespoke proposal.</div>`;
+            }
+            
+            container.innerHTML = html;
+
+            // 2. Play Circle Reveal Animation
+            const circle = document.querySelector('.transition-circle');
+            const overlay = document.getElementById('menu-overlay');
+            const mainContent = document.getElementById('menus-grid'); 
+
+            // Prevent scroll on body
+            document.body.style.overflow = "hidden";
+
+            gsap.to(circle, {
+                clipPath: "circle(150% at 50% 50%)",
+                duration: 1,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    mainContent.style.display = 'none';
+                    overlay.style.display = 'block';
+                    
+                    // Reveal circle away (reverse)
+                    gsap.to(circle, { clipPath: "circle(0% at 50% 50%)", duration: 0.8, delay: 0.2 });
+                }
+            });
+        }
+
+        function closeMenuDetail() {
+            const circle = document.querySelector('.transition-circle');
+            const overlay = document.getElementById('menu-overlay');
+            const mainContent = document.getElementById('menus-grid');
+            
+            document.body.style.overflow = "auto"; 
+
+            gsap.to(circle, {
+                clipPath: "circle(150% at 50% 50%)",
+                duration: 1,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    overlay.style.display = 'none';
+                    mainContent.style.display = 'grid'; 
+                    
+                    // Reveal circle away
+                    gsap.to(circle, { clipPath: "circle(0% at 50% 50%)", duration: 0.8, delay: 0.2 });
+                }
+            });
+        }
+
+        // --- EXPANDING FLOATING BUTTON LOGIC ---
+        function toggleFloatingMenu() {
+            const container = document.getElementById('floatingBtnContainer');
+            container.classList.toggle('active');
+            
+            const icon = container.querySelector('.main-float-btn i');
+            if(container.classList.contains('active')) {
+                icon.classList.remove('fa-comment-dots');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-comment-dots');
+            }
+        }
+
+        // --- MENU TOGGLE (Mobile Nav) ---
+        function toggleMenu() {
+            const nav = document.querySelector('.mobile-nav');
+            const hamburger = document.querySelector('.hamburger');
+            nav.classList.toggle('active');
+            
+            const lines = hamburger.children;
+            if(nav.classList.contains('active')) {
+                gsap.to(lines[0], { rotate: 45, y: 8 });
+                gsap.to(lines[1], { opacity: 0 });
+                gsap.to(lines[2], { rotate: -45, y: -8 });
+            } else {
+                gsap.to(lines, { rotate: 0, y: 0, opacity: 1 });
+            }
+        }
+
+        // --- CURSOR ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        document.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+            cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+        });
+
+        // --- MAGNETIC BUTTONS ---
+        if(window.innerWidth > 900) {
+            document.querySelectorAll('.magnetic').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width/2;
+                    const y = e.clientY - rect.top - rect.height/2;
+                    gsap.to(btn, { x: x*0.3, y: y*0.3, duration: 0.3 });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.5 });
+                });
+            });
+        }
+
+        // --- RIPPLE EFFECT ---
+        document.querySelectorAll('.ripple-effect').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                let rect = e.target.getBoundingClientRect();
+                let x = e.clientX - rect.left; let y = e.clientY - rect.top;
+                let ripple = document.createElement('span');
+                ripple.style.left = x + 'px'; ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // --- NAVBAR SCROLL ---
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if(window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // --- GLOBAL TEXT ANIMATIONS ---
+        gsap.utils.toArray('.animate-text').forEach(text => {
+            gsap.to(text, {
+                opacity: 1, y: 0, duration: 1, ease: "power2.out",
+                scrollTrigger: { trigger: text, start: "top 95%" }
+            });
+        });
+    </script>
+</body>
+</html>

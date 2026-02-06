@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Team | Four Seasons Catering</title>
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ANIMATION CSS LIBRARY (AOS) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-dark: #0a0412;
+            --primary-purple: #2a083b;
+            --solid-purple-bg: #1a0524; 
+            --accent-gold: #d4af37; 
+            --accent-gold-dark: #8a6e1c;
+            --text-white: #ffffff;
+            --text-gray: #e0e0e0;
+            --section-bg: rgba(10, 4, 18, 0.95);
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-white);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- GLOBAL BACKGROUND --- */
+        .bg-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -10; 
+            background: url('images/bg.png') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        
+        .bg-noise {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.05;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuNjUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbm9pc2UpIiBvcGFjaXR5PSIxIi8+PC9zdmc+');
+            pointer-events: none;
+            z-index: -9;
+        }
+
+        .gradient-orb {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3;
+            animation: floatOrb 30s infinite alternate ease-in-out;
+            z-index: -8;
+        }
+        .orb-1 { width: 600px; height: 600px; background: #3e0c52; top: 10%; left: -10%; }
+        .orb-2 { width: 500px; height: 500px; background: #5c410b; bottom: 10%; right: -10%; }
+        @keyframes floatOrb { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(20px, 30px, 0); } }
+        
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 10005; pointer-events: none;
+            display: block;
+        }
+        @media (max-width: 900px) {
+            .cursor-dot, .cursor-outline { display: none; }
+            * { cursor: auto; }
+        }
+        .cursor-dot { width: 6px; height: 6px; background-color: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold); }
+        .cursor-outline {
+            width: 30px; height: 30px; border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* --- PRELOADER --- */
+        .preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            z-index: 10002; display: flex; justify-content: center; align-items: center;
+            flex-direction: column;
+        }
+        .logo-circle-container {
+            position: relative; width: 250px; height: 250px; 
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+        }
+        .preloader-logo { width: 180px; height: auto; object-fit: contain; z-index: 2; }
+        .spinner-ring {
+            position: absolute; width: 100%; height: 100%; border-radius: 50%;
+            border: 2px solid transparent; border-top-color: var(--accent-gold); border-left-color: rgba(212, 175, 55, 0.3);
+            animation: spin 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loading-text {
+            margin-top: 30px; letter-spacing: 6px; color: var(--accent-gold); 
+            text-transform: uppercase; font-size: 0.9rem; font-family: var(--font-serif);
+            animation: fadeText 2s infinite alternate; text-align: center;
+        }
+        @keyframes fadeText { 0% { opacity: 0.3; letter-spacing: 6px; } 100% { opacity: 1; letter-spacing: 8px; } }
+
+        /* --- TRANSITION OVERLAY --- */
+        .transition-circle {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--accent-gold); z-index: 10010;
+            pointer-events: none; clip-path: circle(0% at 50% 50%);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: rgba(10, 4, 18, 0.98); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+        }
+        .nav-logo img { height: 70px; width: auto; }
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px;
+            font-weight: 600; transition: 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px;
+            background: var(--accent-gold); transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .btn-book-nav {
+            background: var(--accent-gold); border: 1px solid var(--accent-gold); 
+            padding: 8px 25px; border-radius: 50px;
+            color: #000; font-weight: 700; transition: 0.3s; font-size: 0.8rem;
+        }
+        .btn-book-nav:hover { background: #fff; color: #000; box-shadow: 0 0 15px var(--accent-gold); transform: scale(1.05); }
+
+        .hamburger { display: none; cursor: pointer; z-index: 1001; }
+        .hamburger div { width: 25px; height: 2px; background: var(--accent-gold); margin: 5px 0; transition: 0.4s; }
+
+        /* --- HEADER --- */
+        .team-header {
+            padding-top: 150px; padding-bottom: 50px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .team-title { font-family: var(--font-serif); font-size: 3rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 2px; }
+        .team-sub { color: #ccc; max-width: 600px; margin: 15px auto; line-height: 1.6; }
+
+        /* --- SOLID PURPLE SECTIONS --- */
+        .content-block-solid {
+            background-color: var(--solid-purple-bg);
+            border: 1px solid rgba(212, 175, 55, 0.2); 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            border-radius: 12px;
+            padding: 50px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .enhanced-section {
+            background: linear-gradient(135deg, #2a083b 0%, #0a0412 100%);
+            border: 1px solid var(--accent-gold); 
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+            text-align: center;
+        }
+        .enhanced-section h3 { font-size: 2.2rem; color: #fff; margin-bottom: 20px; font-family: var(--font-serif); }
+        .enhanced-section p { max-width: 800px; margin: 0 auto; color: #ddd; line-height: 1.8; font-size: 1.1rem; }
+        .info-icon { font-size: 3rem; color: var(--accent-gold); margin-bottom: 25px; display: inline-block; }
+
+        /* --- ZIGZAG LAYOUT --- */
+        .team-section-container {
+            padding: 20px 8%; 
+            position: relative;
+        }
+        
+        .member-row {
+            display: flex; align-items: center; gap: 60px; margin-bottom: 80px;
+            position: relative;
+        }
+        .member-row:last-child { margin-bottom: 0; }
+        .member-row.reverse { flex-direction: row-reverse; }
+
+        .member-img-box {
+            flex: 1; position: relative; z-index: 2;
+        }
+        .member-img {
+            width: 100%; height: 500px; object-fit: cover; border-radius: 12px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: 0.5s;
+        }
+        .member-img:hover { transform: scale(1.02); box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2); }
+
+        .member-info { flex: 1; z-index: 2; position: relative; }
+        .member-role { 
+            color: var(--accent-gold); text-transform: uppercase; letter-spacing: 3px; 
+            font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; display: block;
+        }
+        .member-name { font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 20px; line-height: 1.1; }
+        .member-bio { color: #ddd; line-height: 1.8; font-size: 1rem; margin-bottom: 30px; }
+        
+        .social-links { display: flex; gap: 20px; }
+        .social-btn {
+            width: 45px; height: 45px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+            display: flex; justify-content: center; align-items: center; color: #fff; transition: 0.3s;
+        }
+        .social-btn:hover { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); transform: translateY(-3px); }
+
+        /* --- BACKGROUND GRAPHICS --- */
+        .graphic-icon {
+            position: absolute; color: var(--accent-gold); opacity: 0.05; z-index: 0; pointer-events: none;
+        }
+
+        /* --- CTA STRIP (Matching Backgrounds) --- */
+        .cta-strip {
+            background: var(--solid-purple-bg);
+            border-top: 2px solid var(--accent-gold);
+            padding: 60px 5%; text-align: center; margin-top: 50px;
+            position: relative; z-index: 2;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a, #000); 
+            padding: 0; border-top: 3px solid var(--accent-gold);
+            position: relative; z-index: 10;
+        }
+        .footer-container { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+        .footer-details {
+            padding: 40px 8%;
+            background: radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.1), transparent);
+            text-align: left;
+        }
+        .footer-logo { width: 120px; margin-bottom: 20px; }
+        .footer-desc { color: #ccc; margin-bottom: 20px; line-height: 1.5; font-size: 0.85rem; }
+        .footer-contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; color: #fff; transition: 0.3s; font-size: 0.9rem; }
+        .footer-contact-item:hover { color: var(--accent-gold); transform: translateX(5px); }
+        .footer-contact-item i { color: var(--accent-gold); }
+        .footer-map { width: 100%; height: 100%; min-height: 350px; }
+        .footer-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(90%); transition: 0.5s; }
+        .footer-map iframe:hover { filter: grayscale(0%); }
+        .copyright-strip {
+            background: var(--accent-gold); color: #000; text-align: center;
+            padding: 10px; font-weight: 600; width: 100%;
+            grid-column: span 2; font-size: 0.8rem;
+        }
+
+        /* --- MOBILE MENU OVERLAY --- */
+        .mobile-nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #0a0412; z-index: 999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transform: translateY(-100%); transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .mobile-nav.active { transform: translateY(0); }
+        .mobile-nav a { font-size: 2rem; margin: 20px 0; font-family: var(--font-serif); color: var(--accent-gold); transition: 0.3s; }
+        .mobile-nav a:hover { transform: scale(1.1); text-shadow: 0 0 20px var(--accent-gold); }
+
+        .ripple {
+            position: absolute; background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%; transform: scale(0); animation: ripple 0.6s linear; pointer-events: none;
+        }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+        /* --- EXPANDING FLOATING BUTTON --- */
+        .floating-container { 
+            position: fixed; bottom: 30px; right: 30px; z-index: 10004; 
+            display: flex; flex-direction: column-reverse; 
+            align-items: center; gap: 15px; 
+        }
+        .main-float-btn {
+            width: 60px; height: 60px; border-radius: 50%; 
+            background: var(--accent-gold); color: #000;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: 0.3s; z-index: 2;
+        }
+        .main-float-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--accent-gold); }
+        
+        .sub-float-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: #fff; font-size: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-decoration: none; opacity: 0; transform: translateY(20px);
+            transition: 0.3s; pointer-events: none;
+        }
+        
+        .floating-container.active .sub-float-btn { opacity: 1; transform: translateY(0); pointer-events: all; }
+        .float-whatsapp { background: #25D366; transition-delay: 0.1s; }
+        .float-call { background: #000; border: 1px solid var(--accent-gold); color: var(--accent-gold); transition-delay: 0.05s; }
+
+        /* --- RESPONSIVE FIXES --- */
+        @media (max-width: 900px) {
+            .team-title { font-size: 2rem; }
+            .team-section-container { padding: 40px 3%; }
+            .content-block-solid { padding: 30px 20px; }
+            
+            .member-row { 
+                flex-direction: row !important; 
+                gap: 15px; 
+                margin-bottom: 50px; 
+                align-items: flex-start;
+            }
+            .member-row.reverse { 
+                flex-direction: row-reverse !important; 
+            }
+            
+            .member-img-box { flex: 1; }
+            .member-img { height: 250px; width: 100%; border-radius: 8px; }
+            
+            .member-info { flex: 1; }
+            .member-name { font-size: 1.1rem; margin-bottom: 8px; }
+            .member-role { font-size: 0.6rem; letter-spacing: 1px; margin-bottom: 5px; }
+            .member-bio { font-size: 0.7rem; line-height: 1.4; margin-bottom: 10px; }
+            
+            .social-btn { width: 30px; height: 30px; font-size: 0.8rem; }
+            .social-links { gap: 8px; }
+
+            .member-row.reverse .member-info { text-align: right; }
+            .member-row.reverse .social-links { justify-content: flex-end; }
+
+            .footer-container { grid-template-columns: 1fr; }
+            .footer-map { height: 300px; min-height: 300px; } 
+            .copyright-strip { grid-column: span 1; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .nav-logo img { height: 60px; }
+        }
+    </style>
+</head>
+<body class="no-scroll">
+
+    <!-- BACKGROUND -->
+    <div class="bg-wrapper">
+        <div class="bg-noise"></div>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- CURSOR -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- PRELOADER -->
+    <div class="preloader">
+        <div class="logo-circle-container">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring-inner"></div>
+            <img src="images/logo.png" alt="Logo" class="preloader-logo">
+        </div>
+        <p class="loading-text">Loading Excellence</p>
+    </div>
+
+    <!-- PAGE TRANSITION OVERLAY -->
+    <div class="transition-circle"></div>
+
+    <!-- MOBILE MENU (UPDATED) -->
+    <div class="mobile-nav">
+        <!-- Index Anchors -->
+        <a href="index.html" class="transition-trigger">Home</a>
+        <a href="index.html#about" class="transition-trigger">Why Us</a>
+        <a href="index.html#services" class="transition-trigger">Services</a>
+        
+        <!-- Page Links -->
+        <a href="menus.html" class="transition-trigger">Our Menus</a>
+        <a href="team.html" style="color:var(--accent-gold);" onclick="toggleMenu()">Our Team</a>
+        <a href="blog.html" class="transition-trigger">Blog</a>
+        
+        <!-- Gallery & Contact -->
+        <a href="index.html#gallery" class="transition-trigger">Gallery</a>
+        <a href="index.html#contact" class="transition-trigger">Contact</a>
+    </div>
+
+    <!-- MAIN NAV -->
+    <nav>
+        <div class="nav-logo">
+            <a href="index.html"><img src="images/logo.png" alt="FS Events"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="magnetic">Home</a></li>
+            <li><a href="index.html#about" class="magnetic">Why Us</a></li>
+            <li><a href="menus.html" class="magnetic transition-trigger">Menus</a></li>
+            <li><a href="team.html" class="magnetic" style="color:var(--accent-gold);">Team</a></li>
+            <li><a href="blog.html" class="magnetic transition-trigger">Blog</a></li>
+            <li><a href="index.html#contact" class="btn-book-nav ripple-effect">Plan Event</a></li>
+        </ul>
+        <div class="hamburger magnetic" onclick="toggleMenu()">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="team-header">
+        <h1 class="team-title" data-aos="fade-in">The Architects of Taste</h1>
+        <p class="team-sub" data-aos="fade-in">Meet the visionaries behind every menu, every pour, and every flawless event.</p>
+    </header>
+
+    <div class="team-section-container">
+        
+        <!-- NEW SECTION 1: LEGACY -->
+        <div class="content-block-solid enhanced-section" data-aos="fade-in">
+            <i class="fas fa-seedling info-icon"></i>
+            <h3>A Legacy of Flavor</h3>
+            <p>Four Seasons Catering wasn't built overnight. It was forged through decades of dedication, early mornings at local markets, and late nights in the kitchen perfecting sauces. Our leadership team brings together over 50 years of combined hospitality experience, ensuring that tradition respects innovation in every dish we serve.</p>
+            <!-- Background Graphic -->
+            <i class="fas fa-clock graphic-icon" style="font-size: 8rem; top: 10px; left: 10px;"></i>
+        </div>
+
+        <!-- TEAM ZIGZAG -->
+        <div class="content-block-solid" style="padding: 40px 5%;">
+            
+            <!-- MARCO -->
+            <div class="member-row" data-aos="fade-in">
+                <i class="fas fa-crown graphic-icon" style="font-size: 10rem; top: -50px; left: -50px;"></i>
+                <div class="member-img-box">
+                    <img src="images/c1.jpg" alt="Marco Pieters" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="member-info">
+                    <span class="member-role">Director & Exec Head Chef</span>
+                    <h2 class="member-name">Marco Pieters</h2>
+                    <p class="member-bio">
+                        A culinary titan with over 35 years of catering mastery, Marco is the heartbeat of Four Seasons. Having owned multiple successful hospitality businesses and led our kitchen as Director for 16 years, his philosophy blends traditional technique with bold innovation. He ensures that every plate leaving the pass is not just food, but a statement of quality.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/FourSeasonsCCo/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@fourseasons5556" target="_blank" class="social-btn"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.linkedin.com/in/marco-pieters-0a8a036a/" target="_blank" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEAN -->
+            <div class="member-row reverse" data-aos="fade-in">
+                <i class="fas fa-utensils graphic-icon" style="font-size: 8rem; bottom: -20px; right: -20px;"></i>
+                <div class="member-img-box">
+                    <img src="images/c2.jpg" alt="Sean Ellis" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="member-info">
+                    <span class="member-role">Sous Chef</span>
+                    <h2 class="member-name">Sean Ellis</h2>
+                    <p class="member-bio">
+                        The precision behind the pass. Bringing over 15 years of culinary expertise, Sean joined the Four Seasons family in 2022 and immediately elevated our operational standards. His obsession with seasonal ingredients and meticulous plating ensures that even when serving hundreds of guests, every single dish maintains Michelin-standard consistency.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/FourSeasonsCCo/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@fourseasons5556" target="_blank" class="social-btn"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.linkedin.com/in/marco-pieters-0a8a036a/" target="_blank" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAITLIN -->
+            <div class="member-row" data-aos="fade-in">
+                <i class="fas fa-glass-cheers graphic-icon" style="font-size: 9rem; top: 50%; left: 40%;"></i>
+                <div class="member-img-box">
+                    <img src="images/c3.jpg" alt="Caitlin Fitzsimmons" class="member-img" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="member-info">
+                    <span class="member-role">Front of House Manager</span>
+                    <h2 class="member-name">Caitlin Fitzsimmons</h2>
+                    <p class="member-bio">
+                        The face of flawless service. With over 7 years of dedicated experience, Caitlin orchestrates the flow of every event with grace and authority. She anticipates guest needs before they arise, ensuring that the atmosphere is as exquisite as the cuisine. Her leadership transforms a simple dinner into a seamless, unforgettable experience.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/FourSeasonsCCo/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@fourseasons5556" target="_blank" class="social-btn"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.linkedin.com/in/marco-pieters-0a8a036a/" target="_blank" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW SECTION 2: JOIN US -->
+        <div class="content-block-solid enhanced-section" data-aos="fade-in">
+            <i class="fas fa-hand-holding-heart info-icon"></i>
+            <h3>Join Our Culinary Family</h3>
+            <p>We believe that true hospitality begins with a happy team. We are always looking for passionate individuals to join us—whether in the kitchen, on the floor, or behind the scenes. If you share our obsession with excellence, we'd love to hear from you.</p>
+            <i class="fas fa-users graphic-icon" style="font-size: 6rem; bottom: 20px; right: 20px;"></i>
+        </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-strip">
+        <h2 style="font-family: var(--font-serif); color: #fff; margin-bottom: 20px;">Experience Their Craft</h2>
+        <a href="index.html#contact" class="btn-book-nav ripple-effect" style="padding: 15px 40px; font-size: 1rem;">Book Your Event</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-details">
+                <img src="images/logo.png" alt="FS Events" class="footer-logo">
+                <p class="footer-desc">Exceptional catering for weddings, corporate events, and private parties across Liverpool and the North West.</p>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> 0151 230 1600</div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> info@fscco.uk</div>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> 16 Wheathill Industrial Estate, L27 0YA</div>
+                <div class="footer-contact-item"><a href="team.html" style="color: #fff; text-decoration: none; border-bottom: 1px dashed var(--accent-gold);">Meet the Team</a></div>
+                
+                <div class="socials" style="margin-top: 30px;">
+                    <a href="#" style="color:var(--accent-gold); margin-right:15px; font-size:1.5rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color:var(--accent-gold); margin-right:15px; font-size:1.5rem;"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-map">
+                <iframe src="https://maps.google.com/maps?q=Four+Seasons+Catering+Ltd,+16+Wheathill+Industrial+Estate,+Liverpool+L27+0YA&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="copyright-strip">
+                &copy; 2026 Four Seasons Catering Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script>
+        // INIT
+        const lenis = new Lenis({ duration: 1.2, smooth: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Stabilized animations
+        AOS.init({ duration: 800, offset: 30, once: true });
+
+        // LOAD SEQUENCE
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+
+            tl.to(".preloader", {
+                opacity: 0,
+                duration: 1,
+                delay: 2.0, 
+                onComplete: () => {
+                    document.body.classList.remove("no-scroll");
+                    document.querySelector('.preloader').style.display = 'none';
+                    initSiteInteractions();
+                }
+            });
+        });
+
+        // PAGE TRANSITION (CIRCLE REVEAL)
+        const transitionLinks = document.querySelectorAll('.transition-trigger');
+        if (transitionLinks.length > 0) {
+            transitionLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const target = this.getAttribute('href');
+                    if(target && !target.startsWith('#') && !target.startsWith('http')) {
+                        e.preventDefault(); 
+                        const overlay = document.querySelector('.transition-circle');
+                        gsap.to(overlay, {
+                            clipPath: "circle(150% at 50% 50%)", 
+                            duration: 1.2,
+                            ease: "power2.inOut",
+                            onComplete: () => {
+                                window.location.href = target;
+                            }
+                        });
+                    }
+                });
+            });
+        }
+
+        // EXPANDING FLOATING BUTTON LOGIC
+        function toggleFloatingMenu() {
+            const container = document.getElementById('floatingBtnContainer');
+            container.classList.toggle('active');
+            
+            const icon = container.querySelector('.main-float-btn i');
+            if(container.classList.contains('active')) {
+                icon.classList.remove('fa-comment-dots');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-comment-dots');
+            }
+        }
+
+        // MENU TOGGLE
+        function toggleMenu() {
+            const nav = document.querySelector('.mobile-nav');
+            const hamburger = document.querySelector('.hamburger');
+            nav.classList.toggle('active');
+            
+            const lines = hamburger.children;
+            if(nav.classList.contains('active')) {
+                gsap.to(lines[0], { rotate: 45, y: 8 });
+                gsap.to(lines[1], { opacity: 0 });
+                gsap.to(lines[2], { rotate: -45, y: -8 });
+            } else {
+                gsap.to(lines, { rotate: 0, y: 0, opacity: 1 });
+            }
+        }
+
+        // CURSOR
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        document.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+            cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+        });
+
+        // MAGNETIC BUTTONS
+        if(window.innerWidth > 900) {
+            document.querySelectorAll('.magnetic').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width/2;
+                    const y = e.clientY - rect.top - rect.height/2;
+                    gsap.to(btn, { x: x*0.3, y: y*0.3, duration: 0.3 });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.5 });
+                });
+            });
+        }
+        
+        // Ripple
+        document.querySelectorAll('.ripple-effect').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                let rect = e.target.getBoundingClientRect();
+                let x = e.clientX - rect.left; let y = e.clientY - rect.top;
+                let ripple = document.createElement('span');
+                ripple.style.left = x + 'px'; ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body>
+</html>

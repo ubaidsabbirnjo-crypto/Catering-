@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four Seasons Catering | FS Events</title>
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ANIMATION CSS LIBRARY (AOS) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-dark: #0a0412;
+            --primary-purple: #2a083b;
+            --accent-gold: #d4af37; 
+            --accent-gold-dark: #8a6e1c;
+            --accent-gold-shimmer: #f9e38d;
+            --text-white: #ffffff;
+            --text-gray: #e0e0e0;
+            --section-bg: rgba(10, 4, 18, 0.95); 
+            --glass-border: rgba(212, 175, 55, 0.15);
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        /* LENIS SCROLL CSS */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        
+        html { overflow-x: hidden; width: 100%; }
+        
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-white);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+        
+        body.no-scroll { overflow: hidden; height: 100vh; }
+        
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- GLOBAL BACKGROUND --- */
+        .bg-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -10; 
+            background: url('images/bg.png') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            will-change: transform; 
+        }
+        
+        .bg-noise {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.05;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuNjUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbm9pc2UpIiBvcGFjaXR5PSIxIi8+PC9zdmc+');
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .gradient-orb {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3; 
+            animation: floatOrb 30s infinite alternate ease-in-out; 
+            z-index: 0;
+            will-change: transform;
+        }
+        .orb-1 { width: 600px; height: 600px; background: #3e0c52; top: 10%; left: -10%; }
+        .orb-2 { width: 500px; height: 500px; background: #5c410b; bottom: 10%; right: -10%; }
+        @keyframes floatOrb { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(20px, 30px, 0); } }
+
+        /* --- STABILIZED ANIMATIONS --- */
+        @keyframes goldenPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.2); border-color: rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 10px 1px rgba(212, 175, 55, 0.1); border-color: rgba(212, 175, 55, 0.6); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.2); border-color: rgba(212, 175, 55, 0.3); }
+        }
+
+        @keyframes breathingGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.05); } 
+        }
+
+        .phil-img, .chef-img, .menu-center-btn {
+            border: 1px solid var(--accent-gold);
+            animation: goldenPulse 5s infinite ease-in-out; 
+            will-change: box-shadow, border-color; 
+        }
+        
+        .gallery-item, .service-card, .why-card {
+             border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .breathing-element {
+            transition: transform 0.3s ease;
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 10005; pointer-events: none;
+            display: block;
+        }
+        @media (max-width: 900px) {
+            .cursor-dot, .cursor-outline { display: none; }
+            * { cursor: auto; }
+        }
+
+        .cursor-dot { width: 6px; height: 6px; background-color: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold); }
+        .cursor-outline {
+            width: 30px; height: 30px; border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* --- PRELOADER --- */
+        .preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 10002; display: flex; justify-content: center; align-items: center;
+            flex-direction: column;
+        }
+        
+        .logo-circle-container {
+            position: relative; 
+            width: 250px; 
+            height: 250px; 
+            border-radius: 50%;
+            background: rgba(20, 10, 30, 0.0); 
+            display: flex; justify-content: center; align-items: center;
+        }
+        
+        .preloader-logo { width: 180px; height: auto; object-fit: contain; z-index: 2; }
+        
+        .spinner-ring {
+            position: absolute; width: 100%; height: 100%; border-radius: 50%;
+            border: 2px solid transparent; 
+            border-top-color: var(--accent-gold);
+            border-left-color: rgba(212, 175, 55, 0.3);
+            animation: spin 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+        .spinner-ring-inner {
+            position: absolute; width: 80%; height: 80%; border-radius: 50%;
+            border: 2px solid transparent; 
+            border-bottom-color: var(--accent-gold);
+            border-right-color: rgba(212, 175, 55, 0.3);
+            animation: spinReverse 1.5s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spinReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+        
+        .loading-text {
+            margin-top: 30px; letter-spacing: 6px; color: var(--accent-gold); 
+            text-transform: uppercase; font-size: 0.9rem; font-family: var(--font-serif);
+            animation: fadeText 2s infinite alternate;
+            text-align: center;
+        }
+        @keyframes fadeText { 0% { opacity: 0.3; letter-spacing: 6px; } 100% { opacity: 1; letter-spacing: 8px; } }
+
+        /* --- PAGE TRANSITION OVERLAY --- */
+        .transition-circle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-gold);
+            z-index: 10010;
+            pointer-events: none;
+            clip-path: circle(0% at 50% 50%); 
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: 0.4s;
+        }
+        nav.scrolled {
+            background: rgba(10, 4, 18, 0.98); backdrop-filter: blur(10px);
+            padding: 15px 5%; border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+        }
+        .nav-logo img { height: 90px; width: auto; transition: 0.3s; }
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px;
+            font-weight: 600; transition: 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px;
+            background: var(--accent-gold); transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .btn-book-nav {
+            background: var(--accent-gold); border: 1px solid var(--accent-gold); 
+            padding: 8px 25px; border-radius: 50px;
+            color: #000; font-weight: 700; transition: 0.3s; font-size: 0.8rem;
+        }
+        .btn-book-nav:hover { background: #fff; color: #000; box-shadow: 0 0 15px var(--accent-gold); transform: scale(1.05); }
+
+        .hamburger { display: none; cursor: pointer; z-index: 1001; }
+        .hamburger div { width: 25px; height: 2px; background: var(--accent-gold); margin: 5px 0; transition: 0.4s; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; width: 100%; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; overflow: hidden;
+            background: linear-gradient(to bottom, transparent 80%, var(--primary-dark)); 
+        }
+        .hero-video-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+        }
+        #hero-video { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(10,4,18,0.7), rgba(10,4,18,0.4), var(--primary-dark));
+            z-index: -1;
+        }
+        .hero-content { z-index: 2; padding: 0 20px; max-width: 900px; width: 100%; }
+        
+        /* HERO LOGO GRAPHIC ORBIT */
+        .hero-logo-wrapper {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Nebula Glow */
+        .hero-logo-wrapper::before {
+            content: ''; position: absolute; width: 120%; height: 120%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            animation: breathingGlow 3s infinite alternate;
+            will-change: filter;
+        }
+
+        .hero-logo-large { 
+            width: 160px; height: auto; z-index: 5; position: relative;
+            animation: breathingGlow 6s infinite;
+        }
+        
+        /* Hero Circular Text */
+        .hero-text-ring {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 320px; height: 320px; pointer-events: none; z-index: 4;
+            animation: rotateText 35s linear infinite; 
+        }
+        .hero-text-ring text { fill: var(--accent-gold); font-family: var(--font-serif); font-size: 16px; letter-spacing: 4px; font-weight: 600; text-shadow: 0 0 10px rgba(212,175,55,0.3); }
+
+        .hero-orbit-ring {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); border-radius: 50%;
+            border: 1px dashed rgba(138, 110, 28, 0.5);
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            will-change: transform;
+        }
+        .ring-1 { width: 220px; height: 220px; animation: rotateHeroOrbit 30s linear infinite; }
+        .ring-2 { width: 280px; height: 280px; border: 1px solid rgba(138, 110, 28, 0.2); animation: rotateHeroOrbit 35s linear infinite reverse; }
+        .ring-3 { width: 340px; height: 340px; border: 1px dotted rgba(212, 175, 55, 0.15); animation: rotateHeroOrbit 45s linear infinite; }
+        
+        /* Graphic Particles */
+        .hero-particle {
+            position: absolute; top: 0; left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--accent-gold); font-size: 1rem;
+            text-shadow: 0 0 10px var(--accent-gold);
+        }
+        .p1::before { content: '\f005'; font-family: "Font Awesome 6 Free"; font-weight: 900; } 
+        .p2::before { content: '\f6d7'; font-family: "Font Awesome 6 Free"; font-weight: 900; } 
+        .p3::before { content: '\f005'; font-family: "Font Awesome 6 Free"; font-weight: 900; } 
+        .p4::before { content: '\f2e7'; font-family: "Font Awesome 6 Free"; font-weight: 900; } 
+        .p5::before { content: '\f005'; font-family: "Font Awesome 6 Free"; font-weight: 900; } 
+
+        .p1 { width: auto; height: auto; }
+        .p2 { top: 100%; font-size: 1.2rem; }
+        .p3 { left: 100%; top: 50%; font-size: 0.8rem; }
+        .p4 { left: 0; top: 50%; font-size: 1rem; }
+        .p5 { top: 100%; font-size: 0.7rem; }
+
+        @keyframes rotateHeroOrbit { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes rotateText { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        .hero h1 {
+            font-size: 3rem; line-height: 1.1; margin-bottom: 15px;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+        .gold-text { color: var(--accent-gold); font-style: italic; font-family: var(--font-serif); }
+        .hero-sub {
+            font-size: 1rem; margin-bottom: 30px; color: var(--text-gray);
+            font-weight: 300; letter-spacing: 1px;
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        
+        .btn-main {
+            padding: 14px 40px; border-radius: 50px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; transition: 0.3s; position: relative; overflow: hidden; border: none; font-size: 0.95rem;
+        }
+        .btn-gold { 
+            background: var(--accent-gold); color: #000; 
+            animation: pulse-btn 2s infinite; 
+        }
+        @keyframes pulse-btn {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .btn-gold:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6); }
+        .btn-glass { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(5px); }
+        .btn-glass:hover { background: rgba(255,255,255,0.2); border-color: var(--accent-gold); transform: translateY(-5px); }
+
+        /* --- SECTIONS COMMON (COMPACT) --- */
+        section { 
+            padding: 40px 5%; position: relative; z-index: 2; 
+            background-color: var(--section-bg);
+            backdrop-filter: blur(5px);
+            margin-bottom: 10px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden; 
+        }
+        
+        .section-head { text-align: center; margin-bottom: 30px; }
+        .section-sub { display: block; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem; margin-bottom: 8px; }
+        .section-title { font-size: 2rem; color: #fff; margin-bottom: 10px; word-wrap: break-word; }
+        .section-desc { max-width: 700px; margin: 0 auto; color: var(--text-gray); line-height: 1.6; font-size: 0.95rem; }
+
+        .animate-text { opacity: 0; transform: translateY(20px); }
+
+        /* --- TRUST BANNER --- */
+        .trust-banner {
+            background: var(--accent-gold); color: #000; padding: 15px 5%;
+            display: flex; justify-content: center; align-items: center; gap: 30px;
+            flex-wrap: wrap; text-align: center; position: relative; z-index: 5;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .trust-banner:hover { transform: translateY(-2px); }
+        .trust-item { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; display: flex; align-items: center; gap: 8px; white-space: nowrap; transition: 0.3s; }
+
+        /* --- WHY CHOOSE --- */
+        .why-container { display: flex; gap: 30px; align-items: center; }
+        .why-content { flex: 1; }
+        .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .why-card {
+            background: rgba(255,255,255,0.03); padding: 15px; border: 1px solid var(--glass-border);
+            border-radius: 12px; transition: 0.4s;
+        }
+        .why-card:hover { border-color: var(--accent-gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.1); background: rgba(255,255,255,0.05); }
+        .why-card h4 { color: var(--accent-gold); margin-bottom: 5px; font-family: var(--font-serif); font-size: 0.95rem; }
+        .why-card p { font-size: 0.8rem; color: #ccc; }
+        
+        .why-stats { 
+            flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; 
+            padding: 10px;
+        }
+        .why-stats .stat-box:nth-child(2), .why-stats .stat-box:nth-child(4) { transform: translateY(20px); }
+        .why-stats .stat-box:nth-child(1), .why-stats .stat-box:nth-child(3) { transform: translateY(-10px); }
+
+        .stat-box {
+            text-align: center; padding: 20px 10px; 
+            background: rgba(10, 4, 18, 0.6); backdrop-filter: blur(5px);
+            border-radius: 15px; border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: 0.4s; position: relative; overflow: hidden;
+        }
+        .stat-box::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent 60%);
+            animation: rotateHeroOrbit 10s linear infinite; pointer-events: none;
+        }
+        .stat-box:hover { border-color: var(--accent-gold); box-shadow: 0 0 25px rgba(212, 175, 55, 0.15); }
+        .stat-number { font-size: 2.2rem; color: var(--accent-gold); font-family: var(--font-serif); font-weight: 700; position: relative; z-index: 2; }
+        .stat-label { text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; margin-top: 5px; position: relative; z-index: 2; }
+        .stat-icon-float { font-size: 1.2rem; color: rgba(255,255,255,0.1); position: absolute; top: 10px; right: 10px; animation: breathingGlow 3s infinite; }
+
+        /* --- PROMISE BANNER --- */
+        .promise-banner-section {
+            width: 100%;
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.05), rgba(0,0,0,0.5));
+            border-left: 5px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-radius: 0 10px 10px 0;
+        }
+        .promise-icon { font-size: 2rem; color: var(--accent-gold); opacity: 0.8; }
+
+        /* --- SECTION 1: CULINARY PHILOSOPHY --- */
+        .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+        .phil-img { position: relative; border-radius: 15px; overflow: hidden; }
+        .phil-img img { transition: 0.5s; width: 100%; }
+        .phil-img:hover img { transform: scale(1.05); }
+        
+        .img-overlay-text {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 15px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: var(--accent-gold); text-align: center; font-family: var(--font-serif);
+            font-size: 1.1rem; pointer-events: none;
+        }
+
+        .phil-list li { margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; transition: 0.3s; font-size: 0.9rem; }
+        .phil-list li:hover { transform: translateX(5px); color: #fff; }
+        .phil-list i { color: var(--accent-gold); margin-top: 4px; }
+
+        /* --- THE FOUR SEASONS WAY --- */
+        .way-section { background: linear-gradient(to right, rgba(10,4,18,0.9), rgba(26,8,38,0.9)); }
+
+        /* --- SECTION 2: FARM TO TABLE --- */
+        .farm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; }
+        .farm-item { background: rgba(255,255,255,0.02); padding: 20px 10px; border-radius: 12px; border: 1px solid transparent; transition: 0.3s; cursor: pointer; }
+        .farm-item:hover { border-color: var(--accent-gold); transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .farm-icon { font-size: 2rem; color: var(--accent-gold); margin-bottom: 10px; transition: 0.3s; }
+        .farm-item:hover .farm-icon { transform: rotateY(180deg); }
+        .farm-item h3 { font-size: 1rem; margin-bottom: 5px; }
+        .farm-item p { font-size: 0.8rem; }
+        
+        /* --- MENU & VISIONARY ORBITS --- */
+        .menu-fan-container {
+            position: relative; width: 100%; height: 500px; 
+            display: flex; justify-content: center; align-items: center; margin-top: 10px;
+        }
+        .orbit-wrapper {
+            position: relative; width: 440px; height: 440px; 
+            display: flex; justify-content: center; align-items: center;
+        }
+        .orbit-track {
+            position: absolute; width: 100%; height: 100%;
+            border-radius: 50%; border: 1px dashed rgba(212, 175, 55, 0.2);
+            animation: rotateOrbit 30s linear infinite;
+            will-change: transform;
+        }
+        
+        .orbit-circle {
+            position: absolute; top: 0; left: 50%;
+            width: 110px; height: 110px; margin-left: -55px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%; background: #000;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            transform-origin: 50% 220px; 
+            display: flex; justify-content: center; align-items: center;
+            overflow: visible; 
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55), box-shadow 0.3s;
+            will-change: transform;
+            cursor: default; 
+            pointer-events: none; 
+        }
+        
+        /* Menu Circular Text Ring (Small) */
+        .menu-text-ring {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 150px; height: 150px; pointer-events: none; z-index: 10;
+            animation: rotateText 15s linear infinite reverse; 
+        }
+        .menu-text-ring text { fill: var(--accent-gold); font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+
+        .orbit-content-wrapper {
+            width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            animation: rotateCounter 30s linear infinite;
+            position: relative; will-change: transform;
+            border-radius: 50%; overflow: hidden; 
+        }
+
+        .orbit-content-wrapper img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            opacity: 1; 
+        }
+
+        /* Menu Distribution (6 items) */
+        .circle-1 { transform: rotate(0deg); }
+        .circle-2 { transform: rotate(60deg); }
+        .circle-3 { transform: rotate(120deg); }
+        .circle-4 { transform: rotate(180deg); }
+        .circle-5 { transform: rotate(240deg); }
+        .circle-6 { transform: rotate(300deg); }
+
+        .menu-center-btn {
+            position: absolute; z-index: 10;
+            width: 130px; height: 130px;
+            background: var(--accent-gold); color: #000;
+            border-radius: 50%; display: flex;
+            justify-content: center; align-items: center;
+            text-align: center; font-family: var(--font-serif);
+            font-weight: 700; font-size: 0.9rem; text-transform: uppercase;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+            transition: 0.3s; cursor: pointer; border: 4px solid #fff;
+        }
+        .menu-center-btn:hover {
+            transform: scale(1.05); background: #fff; color: #000;
+            border-color: var(--accent-gold); box-shadow: 0 0 60px rgba(212, 175, 55, 1);
+        }
+
+        @keyframes rotateOrbit { 100% { transform: rotate(360deg); } }
+        @keyframes rotateCounter { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+
+        /* --- SERVICES (Cards) --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .service-card {
+            position: relative; overflow: hidden; border-radius: 15px; height: 260px; 
+            border: 1px solid rgba(255,255,255,0.1); group; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: 0.4s;
+        }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.8); border-color: var(--accent-gold); }
+        .service-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center; transition: 0.8s;
+        }
+        .service-card:hover .service-bg { transform: scale(1.1); }
+        .service-content {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px;
+            background: linear-gradient(to top, #000, transparent); transition: 0.4s;
+        }
+        .service-card:hover .service-content { padding-bottom: 25px; }
+        .service-icon { font-size: 1.5rem; color: var(--accent-gold); margin-bottom: 5px; transition: 0.4s; }
+        .service-card:hover .service-icon { transform: scale(1.2); color: #fff; }
+        .service-card h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .service-card p { font-size: 0.85rem; }
+
+        /* --- GALLERY --- */
+        .gallery-wrapper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .gallery-item { position: relative; height: 250px; overflow: hidden; border-radius: 12px; cursor: pointer; transition: 0.4s; }
+        .gallery-item:hover { transform: translateY(-5px); z-index: 2; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .gallery-item:hover img { transform: scale(1.15) rotate(2deg); }
+        .gallery-overlay { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.6); display: flex; flex-direction: column; 
+            justify-content: flex-end; padding: 15px;
+            opacity: 1; transition: 0.3s;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent 60%);
+        }
+        .gallery-overlay h4 { color: var(--accent-gold); font-family: var(--font-serif); font-size: 1rem; margin-bottom: 3px; }
+        .gallery-overlay p { font-size: 0.8rem; color: #ddd; transform: translateY(0); opacity: 1; transition: 0.4s; line-height: 1.3; }
+        .gallery-item:hover .gallery-overlay p { color: #fff; text-shadow: 0 0 5px rgba(0,0,0,0.5); }
+
+        /* --- PROCESS STRIP --- */
+        .process-steps { display: flex; justify-content: space-between; position: relative; max-width: 900px; margin: 0 auto; }
+        .process-steps::before {
+            content: ''; position: absolute; top: 30px; left: 0; width: 100%; height: 1px;
+            background: rgba(255,255,255,0.1); z-index: -1;
+        }
+        .step { text-align: center; flex: 1; padding: 0 10px; transition: 0.3s; }
+        .step:hover { transform: translateY(-5px); }
+        .step-icon {
+            width: 60px; height: 60px; background: #000; border: 1px solid var(--accent-gold);
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            margin: 0 auto 10px auto; font-size: 1.3rem; color: var(--accent-gold); box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            transition: 0.4s;
+        }
+        .step:hover .step-icon { background: var(--accent-gold); color: #000; box-shadow: 0 0 20px var(--accent-gold); }
+        .step h4 { font-size: 1rem; margin-bottom: 5px; }
+        .step p { font-size: 0.8rem; }
+
+        /* --- OUR CLIENTS MARQUEE (NEW SECTION) --- */
+        .clients-section {
+            background: #000;
+            overflow: hidden;
+            padding: 60px 0;
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .marquee-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 100%;
+            overflow: hidden;
+        }
+        .marquee-row {
+            display: flex;
+            gap: 80px;
+            width: max-content;
+            will-change: transform;
+        }
+        /* Row 1: Right to Left */
+        .scroll-left {
+            animation: marqueeScrollLeft 25s linear infinite;
+        }
+        /* Row 2: Left to Right */
+        .scroll-right {
+            animation: marqueeScrollRight 25s linear infinite;
+        }
+        
+        .client-item {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            white-space: nowrap;
+            transition: 0.3s;
+            font-weight: 700;
+            cursor: default;
+        }
+        .client-item:hover {
+            color: var(--accent-gold);
+            text-shadow: 0 0 15px var(--accent-gold);
+        }
+        .client-item i {
+            font-size: 1.8rem;
+        }
+
+        @keyframes marqueeScrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes marqueeScrollRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* --- VISIONARY MARQUEE --- */
+        .visionary-marquee-container {
+            width: 100%; overflow: hidden; position: relative; padding: 30px 0;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .visionary-track-anim {
+            display: flex; gap: 40px;
+            width: max-content;
+            animation: scrollVision 25s linear infinite;
+        }
+        .visionary-track-anim:hover { animation-play-state: paused; }
+        
+        .visionary-circle {
+            width: 160px; height: 160px; border-radius: 50%;
+            border: 3px solid var(--accent-gold);
+            position: relative; overflow: hidden; flex-shrink: 0;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+            transition: 0.4s;
+        }
+        .visionary-circle:hover { transform: scale(1.1); box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        .visionary-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .v-label-float {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.8); color: var(--accent-gold);
+            padding: 4px 12px; border-radius: 20px; font-weight: 700;
+            white-space: nowrap; border: 1px solid var(--accent-gold);
+            font-size: 0.75rem;
+        }
+
+        @keyframes scrollVision { 
+            0% { transform: translateX(0); } 
+            100% { transform: translateX(-50%); } 
+        }
+
+        .unity-graphic {
+            font-size: 8rem; color: rgba(255,255,255,0.03);
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 0; pointer-events: none;
+        }
+        
+        .unity-bg-icons {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .u-icon {
+            position: absolute; color: var(--accent-gold); opacity: 0.05;
+            transition: opacity 0.5s ease;
+        }
+
+        /* --- PARTNERS MARQUEE --- */
+        .partners-marquee { overflow: hidden; white-space: nowrap; position: relative; padding: 15px 0; }
+        .marquee-track { display: inline-flex; animation: scrollPartner 25s linear infinite; gap: 50px; will-change: transform; }
+        .partner-logo { font-size: 2.5rem; color: #555; transition: 0.3s; cursor: pointer; }
+        .partner-logo:hover { color: var(--accent-gold); transform: scale(1.1); filter: drop-shadow(0 0 10px var(--accent-gold)); }
+        @keyframes scrollPartner { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-50%,0,0); } }
+
+        /* --- TESTIMONIALS (With Google Logo) --- */
+        .testimonials { background: rgba(255,255,255,0.02); overflow: hidden; padding-bottom: 40px; }
+        
+        .google-reviews-slider {
+            width: 100%; overflow: hidden; display: flex;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        
+        .google-track {
+            display: flex; gap: 20px;
+            animation: scrollGoogle 40s linear infinite;
+            width: max-content;
+            will-change: transform;
+        }
+        .google-track:hover { animation-play-state: paused; }
+        
+        .google-card {
+            width: 260px; background: #fff; color: #333;
+            border-radius: 12px; padding: 15px; font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s;
+            position: relative; flex-shrink: 0;
+        }
+        .google-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3); }
+
+        .g-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; justify-content: space-between; }
+        .g-user-info { display: flex; align-items: center; gap: 10px; }
+        .g-user-img { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; }
+        
+        /* GOOGLE LOGO ADDITION */
+        .g-brand-logo { color: #4285F4; font-size: 1.2rem; }
+        .g-stars { color: #fbbc04; margin-bottom: 8px; font-size: 0.8rem; }
+        .g-text { font-size: 0.8rem; line-height: 1.4; color: #555; }
+        .g-user { font-weight: bold; font-size: 0.8rem; margin-top: 8px; display: block; }
+        
+        @keyframes scrollGoogle { 
+            0% { transform: translate3d(0,0,0); } 
+            100% { transform: translate3d(-50%,0,0); } 
+        }
+
+        /* --- CONTACT --- */
+        .contact-section { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 30px; 
+            align-items: center; width: 100%;
+        }
+        .contact-info h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--accent-gold); }
+        .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 12px; font-size: 1rem; transition: 0.3s; cursor: pointer; }
+        .info-item:hover { transform: translateX(10px); color: var(--accent-gold); }
+        .info-item i { color: var(--accent-gold); width: 25px; flex-shrink: 0; }
+        
+        .contact-form {
+            background: rgba(0,0,0,0.5); padding: 25px; 
+            border-radius: 15px; border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px); width: 100%;
+            max-width: 100%; box-sizing: border-box; transition: 0.4s;
+        }
+        .contact-form:hover { box-shadow: 0 0 30px rgba(212, 175, 55, 0.1); border-color: var(--accent-gold); }
+        .input-group { position: relative; margin-bottom: 20px; width: 100%; }
+        .input-group input, .input-group textarea {
+            width: 100%; padding: 10px 15px; 
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1); color: #fff; 
+            font-family: var(--font-sans); font-size: 0.95rem; 
+            transition: 0.3s; box-sizing: border-box; 
+        }
+        .input-group input:focus, .input-group textarea:focus { border-color: var(--accent-gold); outline: none; background: rgba(255,255,255,0.1); box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
+
+        /* --- GOLDEN FOOTER WITH MAP --- */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a, #000); 
+            padding: 0; border-top: 3px solid var(--accent-gold);
+            position: relative; z-index: 2;
+        }
+        .footer-container { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+        .footer-details {
+            padding: 40px 8%;
+            background: radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.1), transparent);
+            text-align: left;
+        }
+        .footer-logo { width: 120px; margin-bottom: 20px; }
+        .footer-desc { color: #ccc; margin-bottom: 20px; line-height: 1.5; font-size: 0.85rem; }
+        .footer-contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; color: #fff; transition: 0.3s; font-size: 0.9rem; }
+        .footer-contact-item:hover { color: var(--accent-gold); transform: translateX(5px); }
+        .footer-contact-item i { color: var(--accent-gold); }
+        
+        .footer-map { width: 100%; height: 100%; min-height: 300px; }
+        .footer-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(90%); transition: 0.5s; }
+        .footer-map iframe:hover { filter: grayscale(0%); }
+
+        .copyright-strip {
+            background: var(--accent-gold); color: #000; text-align: center;
+            padding: 10px; font-weight: 600; width: 100%;
+            grid-column: span 2; font-size: 0.8rem;
+        }
+
+        /* --- MOBILE MENU OVERLAY --- */
+        .mobile-nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #0a0412; z-index: 999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transform: translateY(-100%); transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .mobile-nav.active { transform: translateY(0); }
+        .mobile-nav a { font-size: 2rem; margin: 20px 0; font-family: var(--font-serif); color: var(--accent-gold); transition: 0.3s; }
+        .mobile-nav a:hover { transform: scale(1.1); text-shadow: 0 0 20px var(--accent-gold); }
+
+        .ripple {
+            position: absolute; background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%; transform: scale(0); animation: ripple 0.6s linear; pointer-events: none;
+        }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+        /* --- UPDATED FLOATING BUTTON --- */
+        .floating-container { 
+            position: fixed; bottom: 30px; right: 30px; z-index: 10004; 
+            display: flex; flex-direction: column-reverse; /* OPENS UPWARD */
+            align-items: center; gap: 15px; 
+        }
+        .main-float-btn {
+            width: 60px; height: 60px; border-radius: 50%; 
+            background: var(--accent-gold); color: #000;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: 0.3s; z-index: 2;
+        }
+        .main-float-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--accent-gold); }
+        
+        .sub-float-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            color: #fff; font-size: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-decoration: none; opacity: 0; transform: translateY(20px);
+            transition: 0.3s; pointer-events: none;
+        }
+        
+        /* Expansion Logic */
+        .floating-container.active .sub-float-btn { opacity: 1; transform: translateY(0); pointer-events: all; }
+        .float-whatsapp { background: #25D366; transition-delay: 0.1s; }
+        .float-call { background: #000; border: 1px solid var(--accent-gold); color: var(--accent-gold); transition-delay: 0.05s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            html { font-size: 12px; }
+            section { padding: 30px 3%; overflow: hidden; } /* Tighter padding for mobile */
+            .section-title { font-size: 1.8rem; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .nav-logo img { height: 60px; /* Smaller for mobile but larger than previous */ }
+            
+            .hero h1 { font-size: 2rem; letter-spacing: 1px; line-height: 1.2; }
+            .hero-logo-wrapper { width: 200px; height: 200px; }
+            .hero-logo-large { width: 120px; }
+            .ring-1 { width: 180px; height: 180px; }
+            .ring-2 { width: 220px; height: 220px; }
+            .ring-3 { width: 260px; height: 260px; }
+            /* Mobile Circular text adjustments */
+            .hero-text-ring { width: 260px; height: 260px; }
+            .hero-text-ring text { font-size: 14px; }
+
+            .hero-btns { flex-direction: column; width: 100%; gap: 15px; }
+            .btn-main { width: 100%; padding: 12px 30px; font-size: 0.9rem; }
+            
+            /* FORCE 2 COLUMNS ON MOBILE (Mini Desktop) */
+            .why-grid, .why-stats, .farm-grid, .services-grid, .gallery-wrapper { 
+                grid-template-columns: repeat(2, 1fr) !important; 
+                gap: 10px; width: 100%; 
+            }
+            .why-container, .philosophy-grid, .contact-section { 
+                flex-direction: column; 
+            }
+            
+            .orbit-wrapper { width: 300px; height: 300px; }
+            .menu-fan-container { height: 350px; }
+            .orbit-circle { width: 70px; height: 70px; font-size: 0.8rem; margin-left: -35px; transform-origin: 50% 150px; }
+            .menu-center-btn { width: 90px; height: 90px; font-size: 0.7rem; }
+            .menu-text-ring { width: 90px; height: 90px; }
+            .menu-text-ring text { font-size: 10px; letter-spacing: 1px; }
+
+            /* Remove Stagger on small screens for cleaner look */
+            .why-stats .stat-box:nth-child(n) { transform: none; }
+
+            .footer-container { grid-template-columns: 1fr; }
+            .footer-map { height: 300px; min-height: 300px; }
+            .copyright-strip { grid-column: span 1; }
+            
+            .contact-form { padding: 20px; margin: 0; width: 100%; box-sizing: border-box; }
+            .contact-section { gap: 30px; width: 100%; display: flex; flex-direction: column; }
+            
+            .process-steps { flex-direction: column; gap: 30px; }
+            .process-steps::before { display: none; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.6rem; }
+            .logo-circle-container { width: 220px; height: 220px; }
+            .preloader-logo { width: 150px; }
+            /* Extra tight for very small screens, maybe reduce gap */
+            .farm-grid { gap: 5px; }
+        }
+    </style>
+</head>
+<body class="no-scroll">
+
+    <!-- GLOBAL BACKGROUND -->
+    <div class="bg-wrapper">
+        <div class="bg-noise"></div>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- CURSOR -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- PRELOADER -->
+    <div class="preloader">
+        <div class="logo-circle-container">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring-inner"></div>
+            <img src="images/logo.png" alt="Logo" class="preloader-logo">
+        </div>
+        <p class="loading-text">Loading Excellence</p>
+    </div>
+
+    <!-- PAGE TRANSITION OVERLAY -->
+    <div class="transition-circle"></div>
+
+    <!-- MOBILE MENU (UPDATED FOR INDEX.HTML) -->
+    <div class="mobile-nav">
+        <!-- Scroll Links: Use onclick="toggleMenu()" to close menu after clicking -->
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#about" onclick="toggleMenu()">Why Us</a>
+        <a href="#services" onclick="toggleMenu()">Services</a>
+        
+        <!-- Page Links: Use class="transition-trigger" for the circle animation -->
+        <a href="menus.html" class="transition-trigger">Our Menus</a>
+        <a href="team.html" class="transition-trigger">Our Team</a>
+        <a href="blog.html" class="transition-trigger">Blog</a>
+        
+        <!-- Scroll Link -->
+        <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+        
+        <!-- Contact Highlight -->
+        <a href="#contact" onclick="toggleMenu()" style="color:var(--accent-gold);">Contact</a>
+    </div>
+
+    <!-- MAIN NAV -->
+    <nav>
+        <div class="nav-logo">
+            <a href="#"><img src="images/logo.png" alt="FS Events"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="magnetic">Home</a></li>
+            <li><a href="#about" class="magnetic">Why Us</a></li>
+            <li><a href="#services" class="magnetic">Services</a></li>
+            <li><a href="#gallery" class="magnetic">Gallery</a></li>
+            <li><a href="team.html" class="magnetic">Our Team</a></li>
+            <li><a href="#contact" class="btn-book-nav ripple-effect">Plan Event</a></li>
+        </ul>
+        <div class="hamburger magnetic" onclick="toggleMenu()">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- UPDATED FLOATING BUTTON -->
+    <div class="floating-container" id="floatingBtnContainer">
+        <a href="https://wa.me/447506232976" target="_blank" class="sub-float-btn float-whatsapp"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:01512301600" class="sub-float-btn float-call"><i class="fas fa-phone-alt"></i></a>
+        <div class="main-float-btn" onclick="toggleFloatingMenu()">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="hero">
+        <div class="hero-video-container">
+            <video id="hero-video" autoplay loop muted playsinline>
+                <source src="images/hero.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content" data-aos="fade-up">
+            <!-- HERO LOGO GRAPHIC ORBIT -->
+            <div class="hero-logo-wrapper">
+                <div class="hero-orbit-ring ring-1">
+                    <div class="hero-particle p1"></div>
+                </div>
+                <div class="hero-orbit-ring ring-2">
+                    <div class="hero-particle p2"></div>
+                    <div class="hero-particle p3"></div>
+                </div>
+                <div class="hero-orbit-ring ring-3">
+                    <div class="hero-particle p4"></div>
+                    <div class="hero-particle p5"></div>
+                </div>
+                
+                <!-- HERO ROTATING CIRCULAR TEXT -->
+                <div class="hero-text-ring">
+                    <svg viewBox="0 0 300 300" width="100%" height="100%">
+                        <path id="hero-text-path" d="M 150, 150 m -120, 0 a 120,120 0 1,1 240,0 a 120,120 0 1,1 -240,0" fill="none" />
+                        <text>
+                            <textPath href="#hero-text-path" startOffset="0%" textLength="750">PREMIUM CATERING • PREMIUM CATERING • </textPath>
+                        </text>
+                    </svg>
+                </div>
+
+                <img src="images/logo.png" alt="FS Logo" class="hero-logo-large">
+            </div>
+
+            <h1 class="animate-text">Exceptional Food, <br><span class="gold-text">Beautifully Presented</span></h1>
+            <p class="hero-sub animate-text">37 years of hospitality excellence. Chef-led menus and flawless service for weddings, corporate events, and private dining.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-main btn-gold ripple-effect magnetic">Plan Your Tasting</a>
+                <a href="#menus" class="btn-main btn-glass ripple-effect magnetic">View Menus</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- TRUST BANNER (Compact) -->
+    <div class="trust-banner" data-aos="fade-in">
+        <div class="trust-item"><i class="fas fa-calendar-check"></i> Availability in 24h</div>
+        <div class="trust-item"><i class="fas fa-user-tie"></i> Named Event Manager</div>
+        <div class="trust-item"><i class="fas fa-shield-alt"></i> Insured & HACCP Aligned</div>
+        <div class="trust-item"><i class="fas fa-leaf"></i> Seasonal Local Produce</div>
+    </div>
+
+    <!-- WHY CHOOSE -->
+    <section id="about">
+        <div class="section-head" data-aos="fade-in">
+            <span class="section-sub animate-text">Who We Are</span>
+            <h2 class="section-title animate-text">The Four Seasons Way</h2>
+        </div>
+        <div class="why-container">
+            <div class="why-content" data-aos="fade-in">
+                <p class="section-desc animate-text" style="margin:0; text-align: left;">
+                    For nearly four decades, our chefs and events team have created menus that celebrate seasonality and local suppliers. We combine refined culinary craft with warm, attentive service so your event feels effortless.
+                </p>
+                <div class="why-grid">
+                    <div class="why-card breathing-element">
+                        <h4>Chef-Led Creativity</h4>
+                        <p>Menus conceived by experienced chefs prioritizing flavor and balance.</p>
+                    </div>
+                    <div class="why-card breathing-element">
+                        <h4>Operational Assurance</h4>
+                        <p>Dedicated team and rigorous hygiene standards for peace of mind.</p>
+                    </div>
+                </div>
+                
+                <!-- PROMISE BANNER MOVED HERE -->
+                <div class="promise-banner-section">
+                    <i class="fas fa-handshake promise-icon"></i>
+                    <div>
+                        <h4 style="color:var(--accent-gold); font-family:var(--font-serif); margin-bottom:5px;">A Promise You Can Trust</h4>
+                        <p style="font-size:0.85rem; color:#ddd;">If anything falls short, report it and our manager will respond within 30 minutes to resolve the issue promptly.</p>
+                    </div>
+                </div>
+
+            </div>
+            <!-- STATS -->
+            <div class="why-stats" data-aos="fade-in">
+                <div class="stat-box">
+                    <i class="fas fa-calendar-alt stat-icon-float"></i>
+                    <div class="stat-number counter" data-target="37">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-glass-cheers stat-icon-float"></i>
+                    <div class="stat-number counter" data-target="500">0</div>
+                    <div class="stat-label">Events / Year</div>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-smile stat-icon-float"></i>
+                    <div class="stat-number counter" data-target="100">0</div>
+                    <div class="stat-label">% Satisfaction</div>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-clock stat-icon-float"></i>
+                    <div class="stat-number">24h</div>
+                    <div class="stat-label">Response Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: CULINARY PHILOSOPHY -->
+    <section id="philosophy">
+        <div class="philosophy-grid">
+            <div class="phil-img" data-aos="fade-in">
+                <img src="https://images.unsplash.com/photo-1577106263724-2c8e03bfe9cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chef Plating">
+                <div class="img-overlay-text">Artistry on a Plate</div>
+            </div>
+            <div class="phil-text" data-aos="fade-in">
+                <span class="section-sub animate-text">Our Approach</span>
+                <h2 class="section-title animate-text">More Than Just <span class="gold-text">Food</span></h2>
+                <p class="section-desc animate-text" style="margin-left:0; text-align: left;">We believe that catering is the art of creating memories. It is about the aroma that greets you, the vibrant colors on the plate, and the seamless service that anticipates your needs.</p>
+                <ul class="phil-list" style="margin-top:20px;">
+                    <li class="animate-text"><i class="fas fa-check-circle"></i> <span>Custom menu design for every client.</span></li>
+                    <li class="animate-text"><i class="fas fa-check-circle"></i> <span>Sustainable sourcing practices.</span></li>
+                    <li class="animate-text"><i class="fas fa-check-circle"></i> <span>Impeccable timing and flow.</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: FARM TO TABLE -->
+    <section id="sourcing">
+        <div class="section-head" data-aos="fade-in">
+            <span class="section-sub animate-text">Local Origins</span>
+            <h2 class="section-title animate-text">Sourced with Care</h2>
+        </div>
+        <div class="farm-grid">
+            <div class="farm-item breathing-element" data-aos="fade-in">
+                <i class="fas fa-tractor farm-icon"></i>
+                <h3>Local Farms</h3>
+                <p>We partner with Liverpool growers for the freshest seasonal vegetables.</p>
+            </div>
+            <div class="farm-item breathing-element" data-aos="fade-in" data-aos-delay="100">
+                <i class="fas fa-fish farm-icon"></i>
+                <h3>Sustainable Seafood</h3>
+                <p>Responsibly caught seafood from trusted Northwest suppliers.</p>
+            </div>
+            <div class="farm-item breathing-element" data-aos="fade-in" data-aos-delay="200">
+                <i class="fas fa-drumstick-bite farm-icon"></i>
+                <h3>Ethical Meats</h3>
+                <p>High-welfare, grass-fed meats that deliver superior flavor.</p>
+            </div>
+            <!-- Added 4th Item -->
+            <div class="farm-item breathing-element" data-aos="fade-in" data-aos-delay="300">
+                <i class="fas fa-cheese farm-icon"></i>
+                <h3>Artisan Dairy</h3>
+                <p>Handcrafted cheeses and dairy from award-winning local producers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menus" style="overflow: hidden;">
+        <div class="section-head" data-aos="fade-in">
+            <span class="section-sub animate-text">Gastronomic Journey</span>
+            <h2 class="section-title animate-text">Our Menus</h2>
+            <p class="section-desc animate-text">
+                Discover a symphony of flavors crafted with passion. From intimate three-course affairs to lavish banquets.
+            </p>
+        </div>
+        
+        <div class="menu-fan-container" data-aos="zoom-in">
+            <div class="orbit-wrapper">
+                <!-- UPDATED CENTER BUTTON TO LINK TO MENUS.HTML WITH TRANSITION -->
+                <a href="menus.html" class="menu-center-btn ripple-effect transition-trigger">
+                    View<br>Full Menus
+                </a>
+                
+                <div class="orbit-track" id="menuOrbitTrack">
+                    <!-- 1: Canapes (Non-clickable, Rotating Text) -->
+                    <div class="orbit-circle circle-1">
+                        <div class="menu-text-ring">
+                            <svg viewBox="0 0 160 160" width="100%" height="100%">
+                                <path id="text-path-1" d="M 80, 80 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none" />
+                                <text><textPath href="#text-path-1" startOffset="0%" textLength="440">CANAPES • CANAPES • CANAPES • </textPath></text>
+                            </svg>
+                        </div>
+                        <div class="orbit-content-wrapper">
+                            <img src="images/1.jpg" alt="Canapes" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                        </div>
+                    </div>
+                    <!-- 2: BBQ -->
+                    <div class="orbit-circle circle-2">
+                        <div class="menu-text-ring">
+                             <svg viewBox="0 0 160 160" width="100%" height="100%">
+                                <path id="text-path-2" d="M 80, 80 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none" />
+                                <text><textPath href="#text-path-2" startOffset="0%" textLength="440">BBQ GRILL • BBQ GRILL • BBQ GRILL • </textPath></text>
+                            </svg>
+                        </div>
+                        <div class="orbit-content-wrapper">
+                            <img src="images/2.jpg" alt="BBQ" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                        </div>
+                    </div>
+                    <!-- 3: Desserts -->
+                    <div class="orbit-circle circle-3">
+                         <div class="menu-text-ring">
+                             <svg viewBox="0 0 160 160" width="100%" height="100%">
+                                <path id="text-path-3" d="M 80, 80 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none" />
+                                <text><textPath href="#text-path-3" startOffset="0%" textLength="440">DESSERTS • SWEETS • DESSERTS • </textPath></text>
+                            </svg>
+                        </div>
+                        <div class="orbit-content-wrapper">
+                            <img src="images/3.jpg" alt="Desserts" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                        </div>
+                    </div>
+                    <!-- 4: Tapas Paella -->
+                    <div class="orbit-circle circle-4">
+                        <div class="menu-text-ring">
+                             <svg viewBox="0 0 160 160" width="100%" height="100%">
+                                <path id="text-path-4" d="M 80, 80 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none" />
+                                <text><textPath href="#text-path-4" startOffset="0%" textLength="440">TAPAS PAELLA • TAPAS PAELLA • </textPath></text>
+                            </svg>
+                        </div>
+                        <div class="orbit-content-wrapper">
+                            <img src="images/4.jpg" alt="Tapas Paella" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1551024601-563772a8b411?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                        </div>
+                    </div>
+                    <!-- 5: Finger Food -->
+                    <div class="orbit-circle circle-5">
+                         <div class="menu-text-ring">
+                             <svg viewBox="0 0 160 160" width="100%" height="100%">
+                                <path id="text-path-5" d="M 80, 80 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none" />
+                                <text><textPath href="#text-path-5" startOffset="0%" textLength="440">FINGER FOOD • BUFFET • SNACKS • </textPath></text>
+                            </svg>
+                        </div>
+                        <div class="orbit-content-wrapper">
+                            <img src="images/5.jpg" alt="Finger Food" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1482049016688-2d3e1b311543?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                        </div>
+                    </div>
+                    <!-- 6: Afternoon Tea -->
+                    <div class="orbit-circle circle-6">
+                        <div class="menu-text-ring">
+                             <svg viewBox="0 0 160 160" width="100%" height="100%">
+                                <path id="text-path-6" d="M 80, 80 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none" />
+                                <text><textPath href="#text-path-6" startOffset="0%" textLength="440">AFTERNOON TEA • HIGH TEA • </textPath></text>
+                            </svg>
+                        </div>
+                        <div class="orbit-content-wrapper">
+                            <img src="images/6.jpg" alt="Afternoon Tea" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES (Updated Images h1-h4) -->
+    <section id="services" class="way-section">
+        <div class="section-head" data-aos="fade-in">
+            <span class="section-sub animate-text">Tailored Service</span>
+            <h2 class="section-title animate-text">What We Offer</h2>
+            <p class="section-desc animate-text">From plated dining to grazing tables, scaled and styled to suit your occasion.</p>
+        </div>
+        <div class="services-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="service-card" data-aos="fade-in">
+                <div class="service-bg" style="background-image: url('images/h1.jpg');"></div>
+                <div class="service-content">
+                    <i class="fas fa-glass-cheers service-icon"></i>
+                    <h3>Corporate Galas</h3>
+                    <p style="color:#ddd">Creative menus and flawless service for professional impact.</p>
+                </div>
+            </div>
+            <div class="service-card" data-aos="fade-in" data-aos-delay="100">
+                <div class="service-bg" style="background-image: url('images/h2.jpg');"></div>
+                <div class="service-content">
+                    <i class="fas fa-ring service-icon"></i>
+                    <h3>Luxury Weddings</h3>
+                    <p style="color:#ddd">We make your day effortless, so you can focus on guests.</p>
+                </div>
+            </div>
+            <div class="service-card" data-aos="fade-in" data-aos-delay="200">
+                <div class="service-bg" style="background-image: url('images/h3.jpg');"></div>
+                <div class="service-content">
+                    <i class="fas fa-utensils service-icon"></i>
+                    <h3>Private Dining</h3>
+                    <p style="color:#ddd">Chef experiences in the comfort of your chosen venue.</p>
+                </div>
+            </div>
+            <div class="service-card" data-aos="fade-in" data-aos-delay="300">
+                <div class="service-bg" style="background-image: url('images/h4.jpg');"></div>
+                <div class="service-content">
+                    <i class="fas fa-check-circle service-icon"></i>
+                    <h3>Halal & Dietary</h3>
+                    <p style="color:#ddd">Full Halal certified menus available upon request with strict separation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY (Updated Images g1-g4) -->
+    <section id="gallery">
+        <div class="section-head" data-aos="fade-in">
+            <span class="section-sub animate-text">A Feast for the Eyes</span>
+            <h2 class="section-title animate-text">Culinary Gallery</h2>
+        </div>
+        <div class="gallery-wrapper">
+            <div class="gallery-item" data-aos="fade-in">
+                <img src="images/g1.jpg" onerror="this.src='https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'" alt="Dish 1">
+                <div class="gallery-overlay">
+                    <h4>Dark Chocolate Fondant</h4>
+                    <p>Rich, molten center served with a tart raspberry coulis and vanilla bean ice cream.</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="fade-in" data-aos-delay="100">
+                <img src="images/g2.jpg" onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'" alt="Dish 2">
+                <div class="gallery-overlay">
+                    <h4>Wagyu Beef Sliders</h4>
+                    <p>Tender wagyu beef on brioche buns topped with caramelized onion chutney.</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="fade-in" data-aos-delay="200">
+                <img src="images/g3.jpg" onerror="this.src='https://images.unsplash.com/photo-1534080564583-6be75777b70a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'" alt="Dish 3">
+                <div class="gallery-overlay">
+                    <h4>Saffron Seafood Paella</h4>
+                    <p>A vibrant mix of tiger prawns, mussels, and squid infused with aromatic saffron.</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="fade-in" data-aos-delay="300">
+                <img src="images/g4.jpg" onerror="this.src='https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'" alt="Dish 4">
+                <div class="gallery-overlay">
+                    <h4>Lobster Thermidor Bites</h4>
+                    <p>Succulent lobster meat in a creamy brandy sauce, served in delicate pastry shells.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS STRIP -->
+    <section id="process">
+        <div class="section-head" data-aos="fade-in">
+            <span class="section-sub animate-text">Simple. Human. Reliable.</span>
+            <h2 class="section-title animate-text">How It Works</h2>
+        </div>
+        <div class="process-steps">
+            <div class="step" data-aos="fade-in">
+                <div class="step-icon tilt-element"><i class="fas fa-comments"></i></div>
+                <h4>1. Share Your Vision</h4>
+                <p>Quick call or email. We confirm availability within 24 hours.</p>
+            </div>
+            <div class="step" data-aos="fade-in" data-aos-delay="200">
+                <div class="step-icon tilt-element"><i class="fas fa-wine-glass"></i></div>
+                <h4>2. Taste & Refine</h4>
+                <p>Chef-led tasting to finalize menu, timings, and styling.</p>
+            </div>
+            <div class="step" data-aos="fade-in" data-aos-delay="400">
+                <div class="step-icon tilt-element"><i class="fas fa-star"></i></div>
+                <h4>3. Enjoy the Day</h4>
+                <p>Our team arrives early, sets up, serves, and clears.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: THE VISIONARIES (UPDATED MARQUEE & UNITY) -->
+    <section id="team" style="overflow: hidden; position: relative;">
+        <!-- UNITY GRAPHIC BACKGROUND -->
+        <div class="unity-graphic">
+            <i class="fas fa-hands-helping" style="opacity:0.05; position:absolute; left:20%;"></i>
+            <i class="fas fa-users" style="opacity:0.05; position:absolute; right:20%;"></i>
+        </div>
+        
+        <!-- Added Background Icons for Groups/Unity -->
+        <div class="unity-bg-icons">
+             <i class="fas fa-user-friends u-icon" style="top: 20%; left: 10%; font-size: 5rem;"></i>
+             <i class="fas fa-people-carry u-icon" style="bottom: 20%; right: 10%; font-size: 6rem;"></i>
+             <i class="fas fa-glass-cheers u-icon" style="top: 50%; left: 80%; font-size: 4rem;"></i>
+        </div>
+
+        <div class="section-head" data-aos="fade-in">
+            <span class="section-sub animate-text">United in Excellence</span>
+            <h2 class="section-title animate-text">The Visionaries</h2>
+            <p class="section-desc animate-text">
+                Our strength lies in our unity. We are a collective of passionate chefs, planners, and service experts working in perfect harmony.
+            </p>
+        </div>
+        
+        <div class="visionary-marquee-container" data-aos="zoom-in">
+            <!-- Updated Track: Only first 3, duplicated for continuous scroll -->
+            <div class="visionary-track-anim">
+                <!-- SET 1 (Unique 3) -->
+                <div class="visionary-circle">
+                    <img src="images/c1.jpg" alt="Marco" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                    <div class="v-label-float">Marco Pieters<br><small>Exec Chef</small></div>
+                </div>
+                <div class="visionary-circle">
+                    <img src="images/c2.jpg" alt="Sean" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                    <div class="v-label-float">Sean Ellis<br><small>Sous Chef</small></div>
+                </div>
+                <div class="visionary-circle">
+                    <img src="images/c3.jpg" alt="Caitlin" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                    <div class="v-label-float">Caitlin F.<br><small>Manager</small></div>
+                </div>
+
+                <!-- SET 2 (Duplicate for Seamless Loop) -->
+                <div class="visionary-circle">
+                    <img src="images/c1.jpg" alt="Marco" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                    <div class="v-label-float">Marco Pieters<br><small>Exec Chef</small></div>
+                </div>
+                <div class="visionary-circle">
+                    <img src="images/c2.jpg" alt="Sean" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                    <div class="v-label-float">Sean Ellis<br><small>Sous Chef</small></div>
+                </div>
+                <div class="visionary-circle">
+                    <img src="images/c3.jpg" alt="Caitlin" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                    <div class="v-label-float">Caitlin F.<br><small>Manager</small></div>
+                </div>
+                 <!-- Extra Buffer for wide screens -->
+                 <div class="visionary-circle">
+                    <img src="images/c1.jpg" alt="Marco" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';">
+                    <div class="v-label-float">Marco Pieters<br><small>Exec Chef</small></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NEW BUTTON ADDED HERE (WITH ID FOR TRANSITION) -->
+        <div style="text-align:center; margin-top:30px;" data-aos="fade-in">
+            <a href="team.html" id="btn-team-transition" class="btn-main btn-gold ripple-effect magnetic transition-trigger">Meet the Full Team</a>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS (Compact with Google Logo) -->
+    <section class="testimonials">
+        <div class="section-head" data-aos="fade-in">
+            <span class="section-sub animate-text">Client Love</span>
+            <h2 class="section-title animate-text">What They Say</h2>
+        </div>
+        <div class="google-reviews-slider" data-aos="fade-in">
+            <div class="google-track">
+                <!-- Group A -->
+                <div class="google-card">
+                    <div class="g-header">
+                        <div class="g-user-info">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" class="g-user-img">
+                            <span style="font-size:0.8rem; color:#777;">Google Reviews</span>
+                        </div>
+                        <i class="fab fa-google g-brand-logo"></i>
+                    </div>
+                    <div class="g-stars">★★★★★</div>
+                    <p class="g-text">"Four Seasons made our wedding effortless. The food was the highlight!"</p>
+                    <span class="g-user">Sarah Jenkins</span>
+                </div>
+                <div class="google-card">
+                    <div class="g-header">
+                        <div class="g-user-info">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" class="g-user-img">
+                            <span style="font-size:0.8rem; color:#777;">Google Reviews</span>
+                        </div>
+                        <i class="fab fa-google g-brand-logo"></i>
+                    </div>
+                    <div class="g-stars">★★★★★</div>
+                    <p class="g-text">"The canapes were exquisite and the staff so professional."</p>
+                    <span class="g-user">Mark Thompson</span>
+                </div>
+                <div class="google-card">
+                    <div class="g-header">
+                        <div class="g-user-info">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" class="g-user-img">
+                            <span style="font-size:0.8rem; color:#777;">Google Reviews</span>
+                        </div>
+                        <i class="fab fa-google g-brand-logo"></i>
+                    </div>
+                    <div class="g-stars">★★★★★</div>
+                    <p class="g-text">"Absolutely delicious BBQ for our corporate summer party."</p>
+                    <span class="g-user">Jennifer Wu</span>
+                </div>
+                <div class="google-card">
+                    <div class="g-header">
+                        <div class="g-user-info">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" class="g-user-img">
+                            <span style="font-size:0.8rem; color:#777;">Google Reviews</span>
+                        </div>
+                        <i class="fab fa-google g-brand-logo"></i>
+                    </div>
+                    <div class="g-stars">★★★★★</div>
+                    <p class="g-text">"The private dining experience was magical. Thank you Chef!"</p>
+                    <span class="g-user">David Clark</span>
+                </div>
+                <!-- Group B (Duplicate) -->
+                <div class="google-card">
+                    <div class="g-header">
+                        <div class="g-user-info">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" class="g-user-img">
+                            <span style="font-size:0.8rem; color:#777;">Google Reviews</span>
+                        </div>
+                        <i class="fab fa-google g-brand-logo"></i>
+                    </div>
+                    <div class="g-stars">★★★★★</div>
+                    <p class="g-text">"Four Seasons made our wedding effortless. The food was the highlight!"</p>
+                    <span class="g-user">Sarah Jenkins</span>
+                </div>
+                <div class="google-card">
+                    <div class="g-header">
+                        <div class="g-user-info">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" class="g-user-img">
+                            <span style="font-size:0.8rem; color:#777;">Google Reviews</span>
+                        </div>
+                        <i class="fab fa-google g-brand-logo"></i>
+                    </div>
+                    <div class="g-stars">★★★★★</div>
+                    <p class="g-text">"The canapes were exquisite and the staff so professional."</p>
+                    <span class="g-user">Mark Thompson</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS MARQUEE -->
+    <div class="partners-marquee" style="background:#000;">
+        <div class="marquee-track">
+            <i class="fab fa-envira partner-logo"></i>
+            <i class="fas fa-landmark partner-logo"></i>
+            <i class="fas fa-hotel partner-logo"></i>
+            <i class="fas fa-glass-martini-alt partner-logo"></i>
+            <i class="fas fa-crown partner-logo"></i>
+            <i class="fab fa-fort-awesome partner-logo"></i>
+            <i class="fab fa-envira partner-logo"></i>
+            <i class="fas fa-landmark partner-logo"></i>
+            <i class="fas fa-hotel partner-logo"></i>
+            <i class="fas fa-glass-martini-alt partner-logo"></i>
+            <i class="fas fa-crown partner-logo"></i>
+            <i class="fab fa-fort-awesome partner-logo"></i>
+        </div>
+    </div>
+
+    <!-- CONTACT (High Visibility) -->
+    <section id="contact">
+        <div class="contact-section">
+            <div class="contact-info" data-aos="fade-in">
+                <span class="section-sub animate-text">Ready to Plan</span>
+                <h3>Let's Create Magic</h3>
+                <p style="margin-bottom: 30px; color: #ccc;" class="animate-text">Contact Four Seasons Catering Ltd.</p>
+                
+                <div class="info-item magnetic"><i class="fas fa-phone-alt"></i> 0151 230 1600</div>
+                <div class="info-item magnetic"><i class="fab fa-whatsapp"></i> 07506 232976</div>
+                <div class="info-item magnetic"><i class="fas fa-envelope"></i> info@fscco.uk</div>
+                <div class="info-item"><i class="fas fa-map-marker-alt"></i> 16 Wheathill Industrial Estate, Liverpool L27 0YA</div>
+            </div>
+            
+            <form class="contact-form" data-aos="fade-in" id="contact-form-anchor">
+                <div class="input-group">
+                    <input type="text" required placeholder=" ">
+                    <label style="position: absolute; top: 12px; left: 15px; pointer-events: none; color: #888; transition: 0.3s; font-size: 0.9rem;">Your Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" required placeholder=" ">
+                    <label style="position: absolute; top: 12px; left: 15px; pointer-events: none; color: #888; transition: 0.3s; font-size: 0.9rem;">Email Address</label>
+                </div>
+                <div class="input-group">
+                    <textarea rows="4" required placeholder=" "></textarea>
+                    <label style="position: absolute; top: 12px; left: 15px; pointer-events: none; color: #888; transition: 0.3s; font-size: 0.9rem;">Tell us about your event</label>
+                </div>
+                <button type="submit" class="btn-main btn-gold ripple-effect" style="width: 100%;">Start Planning</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- GOLDEN FOOTER WITH MAP -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-details">
+                <img src="images/logo.png" alt="FS Events" class="footer-logo">
+                <p class="footer-desc">Exceptional catering for weddings, corporate events, and private parties across Liverpool and the North West.</p>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> 0151 230 1600</div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> info@fscco.uk</div>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> 16 Wheathill Industrial Estate, L27 0YA</div>
+                <div class="footer-contact-item"><a href="team.html" style="color: #fff; text-decoration: none; border-bottom: 1px dashed var(--accent-gold);">Meet the Team</a></div> <!-- LINK ADDED -->
+                
+                <div class="socials" style="margin-top: 30px;">
+                    <a href="#" style="color:var(--accent-gold); margin-right:15px; font-size:1.5rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color:var(--accent-gold); margin-right:15px; font-size:1.5rem;"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-map">
+                <!-- Google Maps Embed with SPECIFIC marker query (Updated) -->
+                <iframe src="https://maps.google.com/maps?q=Four+Seasons+Catering+Ltd,+16+Wheathill+Industrial+Estate,+Liverpool+L27+0YA&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="copyright-strip">
+                &copy; 2026 Four Seasons Catering Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIBRARIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script>
+        // --- LOAD SEQUENCE (Preloader) ---
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+
+            tl.to(".preloader", {
+                opacity: 0,
+                duration: 1,
+                delay: 2.0, 
+                onComplete: () => {
+                    document.body.classList.remove("no-scroll");
+                    document.querySelector('.preloader').style.display = 'none';
+                    initSiteInteractions();
+                }
+            });
+        });
+
+        // --- LENIS SMOOTH SCROLL INIT ---
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // --- GSAP & INTERACTION LOGIC ---
+        function initSiteInteractions() {
+            // Stats Counter
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                ScrollTrigger.create({
+                    trigger: counter, start: "top 85%",
+                    onEnter: () => {
+                        const target = +counter.getAttribute('data-target');
+                        const obj = { val: 0 };
+                        gsap.to(obj, {
+                            val: target, duration: 2, ease: "power2.out",
+                            onUpdate: () => {
+                                counter.innerText = Math.ceil(obj.val) + (target > 99 ? "+" : "");
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Global Text Animations (Simplified)
+            gsap.utils.toArray('.animate-text').forEach(text => {
+                gsap.to(text, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: text,
+                        start: "top 95%" // Trigger earlier
+                    }
+                });
+            });
+        }
+
+        // --- PAGE TRANSITION (CIRCLE REVEAL) ---
+        // Specifically for links with class .transition-trigger
+        // This handles both the Team button and the Menu button
+        const transitionLinks = document.querySelectorAll('.transition-trigger');
+        if (transitionLinks.length > 0) {
+            transitionLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Only prevent default if it's an internal link
+                    const target = this.getAttribute('href');
+                    if(target && !target.startsWith('#') && !target.startsWith('http')) {
+                        e.preventDefault(); 
+                        const overlay = document.querySelector('.transition-circle');
+
+                        // Reveal circle (scale up clip-path)
+                        gsap.to(overlay, {
+                            clipPath: "circle(150% at 50% 50%)", // Expands to cover screen
+                            duration: 1.2,
+                            ease: "power2.inOut",
+                            onComplete: () => {
+                                window.location.href = target; // Go to page
+                            }
+                        });
+                    }
+                });
+            });
+        }
+
+        // --- EXPANDING FLOATING BUTTON LOGIC ---
+        function toggleFloatingMenu() {
+            const container = document.getElementById('floatingBtnContainer');
+            container.classList.toggle('active');
+            
+            const icon = container.querySelector('.main-float-btn i');
+            if(container.classList.contains('active')) {
+                icon.classList.remove('fa-comment-dots');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-comment-dots');
+            }
+        }
+
+        // --- UI INTERACTIONS ---
+        function toggleMenu() {
+            const nav = document.querySelector('.mobile-nav');
+            const hamburger = document.querySelector('.hamburger');
+            nav.classList.toggle('active');
+            
+            const lines = hamburger.children;
+            if(nav.classList.contains('active')) {
+                gsap.to(lines[0], { rotate: 45, y: 8 });
+                gsap.to(lines[1], { opacity: 0 });
+                gsap.to(lines[2], { rotate: -45, y: -8 });
+            } else {
+                gsap.to(lines, { rotate: 0, y: 0, opacity: 1 });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // REDUCED CHAOS: AOS offset smaller, duration standard
+            AOS.init({ duration: 800, offset: 20, once: true });
+            
+            if(window.innerWidth > 900) {
+                // REDUCED CHAOS: Minimal Tilt
+                VanillaTilt.init(document.querySelectorAll(".tilt-element"), {
+                    max: 3, speed: 400, glare: true, "max-glare": 0.1
+                });
+            }
+
+            // Cursor
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            document.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+                cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+            });
+
+            // Magnetic Buttons (Desktop Only)
+            if(window.innerWidth > 900) {
+                document.querySelectorAll('.magnetic').forEach(btn => {
+                    btn.addEventListener('mousemove', (e) => {
+                        const rect = btn.getBoundingClientRect();
+                        const x = e.clientX - rect.left - rect.width/2;
+                        const y = e.clientY - rect.top - rect.height/2;
+                        gsap.to(btn, { x: x*0.3, y: y*0.3, duration: 0.3 });
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        gsap.to(btn, { x: 0, y: 0, duration: 0.5 });
+                    });
+                });
+            }
+
+            // Ripple
+            document.querySelectorAll('.ripple-effect').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    let rect = e.target.getBoundingClientRect();
+                    let x = e.clientX - rect.left; let y = e.clientY - rect.top;
+                    let ripple = document.createElement('span');
+                    ripple.style.left = x + 'px'; ripple.style.top = y + 'px';
+                    ripple.classList.add('ripple');
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+
+            // Navbar Scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('nav');
+                if(window.scrollY > 50) nav.classList.add('scrolled');
+                else nav.classList.remove('scrolled');
+            });
+            
+            // Input Labels
+            const inputs = document.querySelectorAll('.input-group input, .input-group textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    const label = input.nextElementSibling;
+                    if(input.value.length > 0) {
+                        label.style.top = '-20px'; label.style.fontSize = '0.8rem'; label.style.color = '#d4af37';
+                    } else {
+                        label.style.top = '12px'; label.style.fontSize = '0.9rem'; label.style.color = '#888';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
